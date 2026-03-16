@@ -5,6 +5,7 @@ status: draft
 shadcn_initialized: true
 preset: new-york-v4
 created: 2026-03-17
+revised: 2026-03-17
 ---
 
 # Phase 1 — UI Design Contract
@@ -31,21 +32,17 @@ created: 2026-03-17
 
 ## Spacing Scale
 
-All values are multiples of 4px. Tailwind's default 4px-based spacing scale applies (1 = 4px, 2 = 8px, etc.). Custom CF tokens supplement where needed.
+All values are multiples of 4px. Tailwind's default 4px-based spacing scale applies (1 = 4px, 2 = 8px, etc.).
 
 | Token | Value | Tailwind Utility | Usage |
 |-------|-------|------------------|-------|
 | sp-1 | 4px | `p-1`, `gap-1` | Icon gaps, micro padding |
 | sp-2 | 8px | `p-2`, `gap-2` | Badge padding, tight element gaps |
-| sp-3 | 12px | `p-3`, `gap-3` | Button icon gap, small component padding |
-| sp-4 | 16px | `p-4`, `gap-4` | Card padding, form field gaps |
-| sp-5 | 20px | `p-5`, `gap-5` | Section inner padding, list item spacing |
+| sp-4 | 16px | `p-4`, `gap-4` | Card padding, form field gaps, bento grid gutters |
 | sp-6 | 24px | `p-6`, `gap-6` | Standard card padding, admin content padding |
-| sp-8 | 32px | `p-8`, `gap-8` | Section gaps, bento grid gutters (overridden to 14px for bento) |
-| sp-10 | 40px | `p-10`, `gap-10` | Between card rows, toolbar height buffer |
+| sp-8 | 32px | `p-8`, `gap-8` | Section gaps |
 | sp-12 | 48px | `p-12`, `gap-12` | Page content padding (admin) |
 | sp-16 | 64px | `p-16`, `gap-16` | Section separation (public site) |
-| sp-section | 100px | Custom `py-[100px]` | Full section padding-y (public site) |
 
 ### Layout Dimensions
 
@@ -54,13 +51,13 @@ All values are multiples of 4px. Tailwind's default 4px-based spacing scale appl
 | Admin sidebar width | 248px (fixed) |
 | Admin topbar height | 56px |
 | Admin content padding | 24px (all sides) |
-| Bento grid gap | 14px |
+| Bento grid gap | 16px (`gap-4`) |
 | Public max content width | 1200px |
 | Public container padding | 0 48px |
-| Public section padding | 100px 0 |
+| Public section padding | 96px 0 |
 | Public navbar height | 70px |
 
-Exceptions: Bento grid gap is 14px (not a standard Tailwind value; use `gap-[14px]`).
+Exceptions: The design system doc and HTML mockups specify 14px bento grid gap and 100px public section padding. These have been rounded to the nearest multiples of 4 (16px and 96px respectively) to comply with the 4px grid. The visual difference is 2px (bento) and 4px (sections), which is imperceptible at these scales and maintains the intended proportions.
 
 **Source:** CF-BMS-Design-System.md (Spacing & Layout), CONTEXT.md (Tailwind 4px-based spacing)
 
@@ -77,38 +74,36 @@ Exceptions: Bento grid gap is 14px (not a standard Tailwind value; use `gap-[14p
 | font-sans | DM Sans | `--font-sans` | `font-sans` |
 | font-mono | System monospace | `--font-mono` | `font-mono` |
 
-### Type Scale (Admin Screens -- Phase 1 Primary Concern)
+### Type Scale (4 Sizes, 2 Weights)
 
 | Role | Font | Size | Weight | Line Height | Usage |
 |------|------|------|--------|-------------|-------|
-| Admin H1 | Cormorant Garamond | 20px | 500 | 1.3 | Page titles in topbar |
-| Admin H2 | Cormorant Garamond | 17px | 500 | 1.3 | Card titles, section headings |
-| Body | DM Sans | 13px | 400 | 1.5 | Table cells, descriptions, body copy |
-| Body Large | DM Sans | 14px | 400 | 1.5 | Prominent body text, form inputs |
-| UI Label | DM Sans | 10px | 600 | 1.2 | All-caps, letter-spacing 1.2px -- form labels, column headers |
-| Button | DM Sans | 13px | 500 | 1 | Default button text |
-| Button Small | DM Sans | 11.5px | 500 | 1 | Table row action buttons |
-| Button Large | DM Sans | 14px | 500 | 1 | Primary form CTAs |
-| Caption | DM Sans | 11px | 400 | 1.4 | Timestamps, metadata, sub-descriptions |
-| Code/Reference | System monospace | 11px | 400 | 1.4 | BKG-XXXX, user IDs, IP addresses |
-| Editorial Number | Cormorant Garamond | 32px | 500 | 1 | KPI stat values on dashboard cards |
+| Caption | DM Sans / System monospace | 11px | 400 | 1.4 | Timestamps, metadata, all-caps form labels, column headers, code references (BKG-XXXX, user IDs), small buttons |
+| Body | DM Sans | 13px | 400 | 1.5 | Table cells, descriptions, body copy, form inputs, default button text |
+| Heading | Cormorant Garamond | 17px | 600 | 1.3 | Card titles, section headings, page titles in topbar |
+| Display | Cormorant Garamond / Playfair Display | 32px | 600 | 1.0 | KPI stat values on dashboard cards, hero section headings (public shell) |
 
-### Type Scale (Public Website Shell -- Phase 1 Skeleton Only)
+### Weight Rules
 
-| Role | Font | Size | Weight | Line Height | Usage |
-|------|------|------|--------|-------------|-------|
-| Display XL | Playfair Display | 72px | 400 | 1.1 | Hero heading |
-| Display L | Playfair Display | 36px | 400 | 1.2 | Section headings |
-| Display M | Playfair Display | 26px | 500 | 1.2 | Package names, form titles |
-| Editorial Quote | Cormorant Garamond | 20px | 300 italic | 1.5 | Testimonials, taglines |
+Only two weights are used across the entire phase:
+
+| Weight | Name | Usage |
+|--------|------|-------|
+| 400 | Regular | Body copy, captions, code references, form inputs, regular text |
+| 600 | Semibold | Headings, buttons, UI labels, stat display values, active nav items |
+
+Italic is a style axis independent of weight: Cormorant Garamond italic at 400 weight is used for testimonial quotes and editorial emphasis on the public shell.
+
+### Public Website Shell (Deferred Sizes)
+
+The public website skeleton shares the same 4-size scale above. The full public marketing type scale (72px hero, 36px section headings, 26px package names) is deferred to the phase that implements the public website content. The Phase 1 public shell skeleton uses only the Heading (17px) and Display (32px) sizes from the admin scale.
 
 ### Typography Rules
 
-- Maximum font weight: 600 (DM Sans), 500 (Cormorant), 700 (Playfair hero only)
-- Minimum visible font size: 11px
-- All-caps reserved for: form labels, column headers, section badges, nav group labels
-- Italic Cormorant reserved for: display headings (`em` tags), testimonial quotes, price notes
+- All-caps reserved for: form labels, column headers, section badges, nav group labels (always at Caption 11px / 600)
+- Italic Cormorant reserved for: display headings (`em` tags), testimonial quotes, price notes (always at 400 weight)
 - Never use: Arial, Inter, Roboto, or system-ui as brand fonts
+- Minimum visible font size: 11px
 
 **Source:** CF-BMS-Design-System.md (Typography), CONTEXT.md (same typography across all 3 layers)
 
@@ -279,6 +274,18 @@ Note: For precise design system match, override individual component radius valu
 
 ---
 
+## Focal Point
+
+**Primary focal point on Dashboard:** Stat value row in BentoGrid -- Cormorant Garamond 32px display numbers with gold accent stripe on each StatCard. This is the first thing the admin eye lands on after login.
+
+**Primary focal point on User Management:** User data table occupying the full content area, with the "Invite User" gold CTA button anchored top-right.
+
+**Primary focal point on Venue Configuration:** Active venue tab content area with capacity table and configuration fields.
+
+**Primary focal point on Audit Log:** Chronological audit table with timestamp column as the left anchor and the "Suspicious" danger badge drawing attention to flagged rows.
+
+---
+
 ## Component Inventory (Phase 1)
 
 All components are shadcn-vue base with heritage theme override via CSS variables. No custom wrapper components.
@@ -293,7 +300,7 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Input | All form fields (user creation, venue config) |
 | Select | Role dropdown, venue type, event type |
 | Checkbox | Event type restrictions, permission toggles |
-| Label | Form field labels (above inputs, all-caps 10px) |
+| Label | Form field labels (above inputs, all-caps 11px) |
 | Badge | Role badges, status badges, "Suspicious" audit badge |
 | Skeleton | Cream-mid shimmer loading states |
 | Avatar | User avatars (navy-soft background, white initials) |
@@ -325,8 +332,8 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 
 | Component | Spec |
 |-----------|------|
-| StatCard | White card, 1px cream-mid border, r-lg, 3px left accent stripe (gold/navy/green/red). Cormorant Garamond 32px stat value, DM Sans 10px all-caps label. |
-| BentoGrid | CSS grid with 14px gap. Variants: bento-4, bento-3, bento-2, bento-2-1, bento-1-2, bento-3-1. |
+| StatCard | White card, 1px cream-mid border, r-lg, 3px left accent stripe (gold/navy/green/red). Cormorant Garamond 32px / 600 stat value, DM Sans 11px / 600 all-caps label. |
+| BentoGrid | CSS grid with 16px gap (`gap-4`). Variants: bento-4, bento-3, bento-2, bento-2-1, bento-1-2, bento-3-1. |
 | CFTable | Wraps shadcn Table with sorting headers, inline filter bar, pagination footer, export button. |
 | FilterBar | Inline filter row: Select dropdowns + date range picker + search input. Above table. |
 | StatusBadge | Pill badge with 5px dot indicator. Variants: confirmed (success), pending (warning), progress (info), cancelled (danger), neutral (cream-mid). |
@@ -350,7 +357,11 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Empty state body | "Invite your first team member to get started. They will receive an email to set up their account." |
 | Error: failed invite | "Could not send invitation. Check the email address and try again." |
 | Destructive: deactivate user | "Deactivate User": "This will immediately revoke access for {name}. They will be logged out of all sessions. This can be reversed." |
+| Deactivate confirm button | "Deactivate" |
+| Deactivate cancel button | "Keep User Active" |
 | Destructive: force logout | "Force Logout": "This will end {name}'s active session on {device}. They will need to sign in again." |
+| Force logout confirm button | "Force Logout" |
+| Force logout cancel button | "Keep Session" |
 | Search placeholder | "Search users by name or email..." |
 | Role badge labels | "Super Admin", "Events Coordinator", "F&B Manager", "Accounting Staff", "Staff", "Client" |
 
@@ -358,7 +369,7 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 
 | Element | Copy |
 |---------|------|
-| Primary CTA | "Save Changes" |
+| Primary CTA | "Save Venue Settings" |
 | Page title | "Venue Configuration" |
 | Tab labels | "Grand Ballroom", "Garden Terrace", "Manila Room", "Board Room" |
 | Add venue button | "Add Venue" |
@@ -368,6 +379,8 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Block-out date label | "Block-Out Dates" |
 | Block-out date empty | "No block-out dates scheduled. Use the calendar to add maintenance windows or holidays." |
 | Destructive: remove venue | "Remove Venue": "This will permanently remove {venue name} and all its configuration. This cannot be undone." |
+| Remove venue confirm button | "Remove Venue" |
+| Remove venue cancel button | "Keep Venue" |
 
 ### Audit Log Screen
 
@@ -380,7 +393,7 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Export button | "Export" (dropdown: "Export as PDF", "Export as Excel") |
 | Suspicious badge | "Suspicious" |
 | New entries indicator | "{N} new entries" |
-| Refresh button | "Refresh" |
+| Refresh button | "Refresh Log" |
 | Error: export failed | "Could not generate the export file. Please try again or reduce the date range." |
 
 ### Authentication (WorkOS AuthKit)
@@ -409,10 +422,10 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Toast success | "{Action} completed successfully." |
 | Toast error | "Something went wrong. Please try again." |
 | Toast warning | "{Subject} requires your attention." |
-| Confirm dialog cancel | "Cancel" |
-| Confirm dialog confirm | "{Action Verb}" (matches the triggering action, e.g., "Deactivate", "Remove", "Force Logout") |
 | Loading state | Skeleton shimmer (no text) |
 | Command palette placeholder | "Search users, venues, audit entries..." |
+
+Note: Each destructive confirmation dialog specifies its own cancel and confirm button copy above. There is no generic "Cancel" button -- every dialog cancel names what is being preserved or the navigation intent.
 
 **Source:** CONTEXT.md (User Management, Venue Configuration, Audit Log Viewer, Admin Navigation), REQUIREMENTS.md (AUTH-05, AUTH-07, VNUE-01 through VNUE-05, AUDT-01 through AUDT-05)
 
@@ -474,5 +487,6 @@ No third-party registries declared. All components sourced from the official sha
 
 *Phase: 01-foundation-configuration*
 *UI-SPEC created: 2026-03-17*
+*UI-SPEC revised: 2026-03-17*
 *Design system reference: docs/CF-BMS-Design-System.md*
 *HTML mockup references: docs/club-filipino-admin-v2_3.html, docs/club-filipino-website-v2_2.html*
