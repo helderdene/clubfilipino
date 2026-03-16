@@ -489,4 +489,4 @@ No third-party registries declared. All components sourced from the official sha
 *UI-SPEC created: 2026-03-17*
 *UI-SPEC revised: 2026-03-17*
 *Design system reference: docs/CF-BMS-Design-System.md*
-*HTML mockup references: docs/club-filipino-admin-v2_3.html, docs/club-filipino-website-v2_2.html*
+*HTML mockup references: docs/club-filipino-admin-v2_3.html, docs/club-filipino-website-v3_3.html*

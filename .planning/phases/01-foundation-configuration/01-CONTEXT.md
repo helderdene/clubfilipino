@@ -113,7 +113,7 @@ Admin users can log in securely via WorkOS AuthKit, manage users and roles (6 pr
 
 ### HTML Mockups (pixel-accurate reference)
 - `docs/club-filipino-admin-v2_3.html` -- Admin panel mockup: sidebar, bento dashboard, navigation, component styling
-- `docs/club-filipino-website-v2_2.html` -- Public website mockup: header, footer, marketing pages, heritage styling
+- `docs/club-filipino-website-v3_3.html` -- Public website mockup: header, footer, marketing pages, heritage styling
 
 ### Full System Specification
 - `docs/CF-BMS-Full-System-Specification.md` -- Complete system specification covering all 24 modules, user roles, venue details, and business rules
@@ -166,7 +166,7 @@ Admin users can log in securely via WorkOS AuthKit, manage users and roles (6 pr
 
 - WorkOS AuthKit is the authentication provider -- no custom login/registration forms
 - Admin mockup (`club-filipino-admin-v2_3.html`) is the pixel-accurate reference for all admin screens
-- Public website mockup (`club-filipino-website-v2_2.html`) is the pixel-accurate reference for the public shell
+- Public website mockup (`club-filipino-website-v3_3.html`) is the pixel-accurate reference for the public shell
 - Design system doc (`CF-BMS-Design-System.md`) defines exact tokens, component specs, and do's/don'ts
 - Command palette (Cmd+K) search pattern inspired by Linear/Notion for quick navigation
 - Data table with slide-over panel pattern for user management (click row to see/edit details)
