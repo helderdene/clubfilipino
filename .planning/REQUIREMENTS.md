@@ -290,13 +290,185 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| *(populated by roadmap)* | | |
+| PLAT-01 | Phase 1: Foundation & Configuration | Pending |
+| PLAT-02 | Phase 1: Foundation & Configuration | Pending |
+| PLAT-03 | Phase 1: Foundation & Configuration | Pending |
+| PLAT-04 | Phase 1: Foundation & Configuration | Pending |
+| PLAT-05 | Phase 1: Foundation & Configuration | Pending |
+| AUTH-01 | Phase 1: Foundation & Configuration | Pending |
+| AUTH-02 | Phase 1: Foundation & Configuration | Pending |
+| AUTH-03 | Phase 1: Foundation & Configuration | Pending |
+| AUTH-04 | Phase 1: Foundation & Configuration | Pending |
+| AUTH-05 | Phase 1: Foundation & Configuration | Pending |
+| AUTH-06 | Phase 1: Foundation & Configuration | Pending |
+| AUTH-07 | Phase 1: Foundation & Configuration | Pending |
+| AUTH-08 | Phase 1: Foundation & Configuration | Pending |
+| VNUE-01 | Phase 1: Foundation & Configuration | Pending |
+| VNUE-02 | Phase 1: Foundation & Configuration | Pending |
+| VNUE-03 | Phase 1: Foundation & Configuration | Pending |
+| VNUE-04 | Phase 1: Foundation & Configuration | Pending |
+| VNUE-05 | Phase 1: Foundation & Configuration | Pending |
+| AUDT-01 | Phase 1: Foundation & Configuration | Pending |
+| AUDT-02 | Phase 1: Foundation & Configuration | Pending |
+| AUDT-03 | Phase 1: Foundation & Configuration | Pending |
+| AUDT-04 | Phase 1: Foundation & Configuration | Pending |
+| AUDT-05 | Phase 1: Foundation & Configuration | Pending |
+| BOOK-01 | Phase 2: Core Booking & Calendar | Pending |
+| BOOK-02 | Phase 2: Core Booking & Calendar | Pending |
+| BOOK-03 | Phase 2: Core Booking & Calendar | Pending |
+| BOOK-04 | Phase 2: Core Booking & Calendar | Pending |
+| BOOK-05 | Phase 2: Core Booking & Calendar | Pending |
+| BOOK-06 | Phase 2: Core Booking & Calendar | Pending |
+| BOOK-07 | Phase 2: Core Booking & Calendar | Pending |
+| BOOK-08 | Phase 2: Core Booking & Calendar | Pending |
+| BOOK-09 | Phase 2: Core Booking & Calendar | Pending |
+| BOOK-10 | Phase 2: Core Booking & Calendar | Pending |
+| CAL-01 | Phase 2: Core Booking & Calendar | Pending |
+| CAL-02 | Phase 2: Core Booking & Calendar | Pending |
+| CAL-03 | Phase 2: Core Booking & Calendar | Pending |
+| CAL-04 | Phase 2: Core Booking & Calendar | Pending |
+| CAL-05 | Phase 2: Core Booking & Calendar | Pending |
+| MENU-01 | Phase 2: Core Booking & Calendar | Pending |
+| MENU-02 | Phase 2: Core Booking & Calendar | Pending |
+| MENU-03 | Phase 2: Core Booking & Calendar | Pending |
+| MENU-04 | Phase 2: Core Booking & Calendar | Pending |
+| MENU-05 | Phase 2: Core Booking & Calendar | Pending |
+| MENU-06 | Phase 2: Core Booking & Calendar | Pending |
+| DOCS-01 | Phase 3: BEO & Document Management | Pending |
+| DOCS-02 | Phase 3: BEO & Document Management | Pending |
+| DOCS-03 | Phase 3: BEO & Document Management | Pending |
+| DOCS-04 | Phase 3: BEO & Document Management | Pending |
+| DOCS-05 | Phase 3: BEO & Document Management | Pending |
+| BILL-01 | Phase 4: Billing, Invoicing & Finance | Pending |
+| BILL-02 | Phase 4: Billing, Invoicing & Finance | Pending |
+| BILL-03 | Phase 4: Billing, Invoicing & Finance | Pending |
+| BILL-04 | Phase 4: Billing, Invoicing & Finance | Pending |
+| BILL-05 | Phase 4: Billing, Invoicing & Finance | Pending |
+| BILL-06 | Phase 4: Billing, Invoicing & Finance | Pending |
+| BILL-07 | Phase 4: Billing, Invoicing & Finance | Pending |
+| BILL-08 | Phase 4: Billing, Invoicing & Finance | Pending |
+| BILL-09 | Phase 4: Billing, Invoicing & Finance | Pending |
+| MEMB-01 | Phase 4: Billing, Invoicing & Finance | Pending |
+| MEMB-02 | Phase 4: Billing, Invoicing & Finance | Pending |
+| MEMB-03 | Phase 4: Billing, Invoicing & Finance | Pending |
+| MEMB-04 | Phase 4: Billing, Invoicing & Finance | Pending |
+| MEMB-05 | Phase 4: Billing, Invoicing & Finance | Pending |
+| CASH-01 | Phase 4: Billing, Invoicing & Finance | Pending |
+| CASH-02 | Phase 4: Billing, Invoicing & Finance | Pending |
+| CASH-03 | Phase 4: Billing, Invoicing & Finance | Pending |
+| CASH-04 | Phase 4: Billing, Invoicing & Finance | Pending |
+| CASH-05 | Phase 4: Billing, Invoicing & Finance | Pending |
+| CASH-06 | Phase 4: Billing, Invoicing & Finance | Pending |
+| DASH-01 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| DASH-02 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| DASH-03 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| DASH-04 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| DASH-05 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| DASH-06 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| DASH-07 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| REPT-01 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| REPT-02 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| REPT-03 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| REPT-04 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| REPT-05 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| REPT-06 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| REPT-07 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| REPT-08 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| NOTF-01 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| NOTF-02 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| NOTF-03 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| NOTF-04 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| NOTF-05 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| NOTF-06 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| NOTF-07 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| NOTF-08 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| NOTF-09 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| NOTF-10 | Phase 5: Dashboard, Reports & Notifications | Pending |
+| PORT-01 | Phase 6: Client-Facing | Pending |
+| PORT-02 | Phase 6: Client-Facing | Pending |
+| PORT-03 | Phase 6: Client-Facing | Pending |
+| PORT-04 | Phase 6: Client-Facing | Pending |
+| PORT-05 | Phase 6: Client-Facing | Pending |
+| PORT-06 | Phase 6: Client-Facing | Pending |
+| CRM-01 | Phase 6: Client-Facing | Pending |
+| CRM-02 | Phase 6: Client-Facing | Pending |
+| CRM-03 | Phase 6: Client-Facing | Pending |
+| CRM-04 | Phase 6: Client-Facing | Pending |
+| CRM-05 | Phase 6: Client-Facing | Pending |
+| CRM-06 | Phase 6: Client-Facing | Pending |
+| INQ-01 | Phase 6: Client-Facing | Pending |
+| INQ-02 | Phase 6: Client-Facing | Pending |
+| INQ-03 | Phase 6: Client-Facing | Pending |
+| INQ-04 | Phase 6: Client-Facing | Pending |
+| INQ-05 | Phase 6: Client-Facing | Pending |
+| INQ-06 | Phase 6: Client-Facing | Pending |
+| WEB-01 | Phase 6: Client-Facing | Pending |
+| WEB-02 | Phase 6: Client-Facing | Pending |
+| WEB-03 | Phase 6: Client-Facing | Pending |
+| WEB-04 | Phase 6: Client-Facing | Pending |
+| STAF-01 | Phase 7: Staff, Assets & Vendors | Pending |
+| STAF-02 | Phase 7: Staff, Assets & Vendors | Pending |
+| STAF-03 | Phase 7: Staff, Assets & Vendors | Pending |
+| STAF-04 | Phase 7: Staff, Assets & Vendors | Pending |
+| STAF-05 | Phase 7: Staff, Assets & Vendors | Pending |
+| STAF-06 | Phase 7: Staff, Assets & Vendors | Pending |
+| ASST-01 | Phase 7: Staff, Assets & Vendors | Pending |
+| ASST-02 | Phase 7: Staff, Assets & Vendors | Pending |
+| ASST-03 | Phase 7: Staff, Assets & Vendors | Pending |
+| ASST-04 | Phase 7: Staff, Assets & Vendors | Pending |
+| ASST-05 | Phase 7: Staff, Assets & Vendors | Pending |
+| ASST-06 | Phase 7: Staff, Assets & Vendors | Pending |
+| VEND-01 | Phase 7: Staff, Assets & Vendors | Pending |
+| VEND-02 | Phase 7: Staff, Assets & Vendors | Pending |
+| VEND-03 | Phase 7: Staff, Assets & Vendors | Pending |
+| VEND-04 | Phase 7: Staff, Assets & Vendors | Pending |
+| VEND-05 | Phase 7: Staff, Assets & Vendors | Pending |
+| MAINT-01 | Phase 7: Staff, Assets & Vendors | Pending |
+| MAINT-02 | Phase 7: Staff, Assets & Vendors | Pending |
+| MAINT-03 | Phase 7: Staff, Assets & Vendors | Pending |
+| MAINT-04 | Phase 7: Staff, Assets & Vendors | Pending |
+| POS-01 | Phase 8: POS & Kitchen Management | Pending |
+| POS-02 | Phase 8: POS & Kitchen Management | Pending |
+| POS-03 | Phase 8: POS & Kitchen Management | Pending |
+| POS-04 | Phase 8: POS & Kitchen Management | Pending |
+| POS-05 | Phase 8: POS & Kitchen Management | Pending |
+| POS-06 | Phase 8: POS & Kitchen Management | Pending |
+| POS-07 | Phase 8: POS & Kitchen Management | Pending |
+| POS-08 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-01 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-02 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-03 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-04 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-05 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-06 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-07 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-08 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-09 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-10 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-11 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-12 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-13 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-14 | Phase 8: POS & Kitchen Management | Pending |
+| KTCH-15 | Phase 8: POS & Kitchen Management | Pending |
+| COST-01 | Phase 8: POS & Kitchen Management | Pending |
+| COST-02 | Phase 8: POS & Kitchen Management | Pending |
+| COST-03 | Phase 8: POS & Kitchen Management | Pending |
+| COST-04 | Phase 8: POS & Kitchen Management | Pending |
+| COST-05 | Phase 8: POS & Kitchen Management | Pending |
+| COST-06 | Phase 8: POS & Kitchen Management | Pending |
+| LOYL-01 | Phase 9: Loyalty Program | Pending |
+| LOYL-02 | Phase 9: Loyalty Program | Pending |
+| LOYL-03 | Phase 9: Loyalty Program | Pending |
+| LOYL-04 | Phase 9: Loyalty Program | Pending |
+| LOYL-05 | Phase 9: Loyalty Program | Pending |
+| LOYL-06 | Phase 9: Loyalty Program | Pending |
+| LOYL-07 | Phase 9: Loyalty Program | Pending |
 
 **Coverage:**
-- v1 requirements: 148 total
-- Mapped to phases: 0
-- Unmapped: 148 ⚠️
+- v1 requirements: 173 total
+- Mapped to phases: 173
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-17*
-*Last updated: 2026-03-17 after initial definition*
+*Last updated: 2026-03-17 after roadmap creation*
