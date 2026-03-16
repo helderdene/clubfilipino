@@ -55,7 +55,7 @@ All values are multiples of 4px. Tailwind's default 4px-based spacing scale appl
 | Public max content width | 1200px |
 | Public container padding | 0 48px |
 | Public section padding | 96px 0 |
-| Public navbar height | 70px |
+| Public navbar height | 72px |
 
 Exceptions: The design system doc and HTML mockups specify 14px bento grid gap and 100px public section padding. These have been rounded to the nearest multiples of 4 (16px and 96px respectively) to comply with the 4px grid. The visual difference is 2px (bento) and 4px (sections), which is imperceptible at these scales and maintains the intended proportions.
 
@@ -357,7 +357,7 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Empty state body | "Invite your first team member to get started. They will receive an email to set up their account." |
 | Error: failed invite | "Could not send invitation. Check the email address and try again." |
 | Destructive: deactivate user | "Deactivate User": "This will immediately revoke access for {name}. They will be logged out of all sessions. This can be reversed." |
-| Deactivate confirm button | "Deactivate" |
+| Deactivate confirm button | "Deactivate User" |
 | Deactivate cancel button | "Keep User Active" |
 | Destructive: force logout | "Force Logout": "This will end {name}'s active session on {device}. They will need to sign in again." |
 | Force logout confirm button | "Force Logout" |
@@ -420,7 +420,7 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Element | Copy |
 |---------|------|
 | Toast success | "{Action} completed successfully." |
-| Toast error | "Something went wrong. Please try again." |
+| Toast error | "Request failed. Refresh the page and try again. If the issue persists, contact your administrator." |
 | Toast warning | "{Subject} requires your attention." |
 | Loading state | Skeleton shimmer (no text) |
 | Command palette placeholder | "Search users, venues, audit entries..." |
@@ -451,7 +451,7 @@ Note: Each destructive confirmation dialog specifies its own cancel and confirm 
 
 ### PublicLayout (Skeleton)
 
-- 70px transparent-to-navy navbar
+- 72px transparent-to-navy navbar
 - Full-width content area
 - Footer with heritage styling
 - Placeholder page: "Club Filipino website coming soon"
