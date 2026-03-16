@@ -110,10 +110,10 @@ Plans:
 ### Phase 6: Client-Facing
 **Goal**: Clients can self-serve through a secure portal (view progress, approve BEOs, pay online, download documents), prospects can submit inquiries that convert to bookings, coordinators can manage client relationships via CRM, and the public website showcases Club Filipino's venues and packages
 **Depends on**: Phase 5
-**Requirements**: PORT-01, PORT-02, PORT-03, PORT-04, PORT-05, PORT-06, CRM-01, CRM-02, CRM-03, CRM-04, CRM-05, CRM-06, INQ-01, INQ-02, INQ-03, INQ-04, INQ-05, INQ-06, WEB-01, WEB-02, WEB-03, WEB-04
+**Requirements**: PORT-01, PORT-02, PORT-03, PORT-04, PORT-05, PORT-06, PORT-07, PORT-08, CRM-01, CRM-02, CRM-03, CRM-04, CRM-05, CRM-06, INQ-01, INQ-02, INQ-03, INQ-04, INQ-05, INQ-06, WEB-01, WEB-02, WEB-03, WEB-04
 **Success Criteria** (what must be TRUE):
   1. Client receives a tokenized login link via email, accesses their portal, views the event progress timeline (Inquiry Received through Event Day), and can approve or request revision on their BEO
-  2. Client can view invoices and pay online via PayMongo (GCash, Maya, Card), download all event documents (Contract, BEO, Invoice, Menu Confirmation), and send messages to their assigned coordinator
+  2. Client can view invoices and pay online via PayMongo (GCash, Maya, Card), download all event documents (Contract, BEO, Invoice, Menu Confirmation), and chat in real-time with their assigned coordinator via WebSocket with persisted message history
   3. Prospect can submit an inquiry from the public website with all required fields (name, contact, event type, date, pax, venue, package, notes), receives auto-acknowledgment via email and SMS, and the inquiry follows the full status workflow (New through Lost) with one-click conversion to a booking
   4. Coordinators can view client profiles with booking history, lifetime value, and preferences; segment clients by type; schedule follow-up tasks with reminders; and compose email/SMS directly from client profiles
   5. Public website displays venue gallery, event packages, heritage content, and loyalty program overview with responsive design matching the HTML mockup, SEO-optimized with proper meta tags and structured data

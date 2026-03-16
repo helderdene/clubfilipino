@@ -214,7 +214,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **PORT-03**: Online BEO review with digital approval or revision request capability
 - [ ] **PORT-04**: Invoice viewing with online payment via PayMongo (GCash, Maya, Card)
 - [ ] **PORT-05**: Document download center: Contract, BEO, Invoice, Menu Confirmation Letter
-- [ ] **PORT-06**: Message thread for direct communication with assigned Events Coordinator
+- [ ] **PORT-06**: Real-time chat between client and assigned Events Coordinator via WebSocket, scoped per booking
+- [ ] **PORT-07**: Chat message history persisted and viewable by both client and coordinator across sessions
+- [ ] **PORT-08**: Coordinator receives real-time notification (in-app + optional email) when client sends a chat message
 
 ### Public Inquiry Management (Module 20)
 
@@ -275,7 +277,7 @@ Deferred to future release. Tracked but not in current roadmap.
 | Feature | Reason |
 |---------|--------|
 | Native mobile app | Web-first responsive design; tablet-optimized admin covers mobile needs |
-| Real-time chat between users | Notifications + structured task comments sufficient; chat creates noise |
+| Universal chat between all user types | Coordinator-to-client chat is in scope (PORT-06/07/08); broad internal staff chat deferred |
 | Multi-property support | Single Club Filipino location; clean data model but no multi-tenant architecture |
 | Multi-currency | Philippine Peso only; foreign clients pay in PHP |
 | Video hosting/streaming | Embed external videos (YouTube/Vimeo); not core to operations |
@@ -390,6 +392,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PORT-04 | Phase 6: Client-Facing | Pending |
 | PORT-05 | Phase 6: Client-Facing | Pending |
 | PORT-06 | Phase 6: Client-Facing | Pending |
+| PORT-07 | Phase 6: Client-Facing | Pending |
+| PORT-08 | Phase 6: Client-Facing | Pending |
 | CRM-01 | Phase 6: Client-Facing | Pending |
 | CRM-02 | Phase 6: Client-Facing | Pending |
 | CRM-03 | Phase 6: Client-Facing | Pending |
@@ -465,10 +469,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LOYL-07 | Phase 9: Loyalty Program | Pending |
 
 **Coverage:**
-- v1 requirements: 173 total
-- Mapped to phases: 173
+- v1 requirements: 175 total
+- Mapped to phases: 175
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-17*
-*Last updated: 2026-03-17 after roadmap creation*
+*Last updated: 2026-03-17 after adding real-time coordinator-client chat (PORT-07, PORT-08)*
