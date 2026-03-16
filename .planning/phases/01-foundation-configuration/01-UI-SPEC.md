@@ -6,6 +6,7 @@ shadcn_initialized: true
 preset: new-york-v4
 created: 2026-03-17
 revised: 2026-03-17
+mockup_version: v3_3
 ---
 
 # Phase 1 — UI Design Contract
@@ -22,11 +23,14 @@ revised: 2026-03-17
 | Preset | new-york-v4, neutral base color, cssVariables: true |
 | Component library | reka-ui (headless) + shadcn-vue (styled) |
 | Icon library | Lucide (lucide-vue-next); custom inline SVG for CF brand items only |
-| Fonts | Playfair Display (headings), Cormorant Garamond (display numbers/quotes), DM Sans (body/UI) |
+| Fonts (Admin) | Playfair Display (headings), Cormorant Garamond (display numbers/quotes), DM Sans (body/UI) |
+| Fonts (Public) | Playfair Display (headings), EB Garamond (editorial quotes/subheadings), DM Sans (body/UI) |
 | Font hosting | Self-hosted via Vite -- no Google Fonts CDN |
 | Theme mode | Heritage cream/navy/gold only -- no dark mode toggle. Remove `.dark` CSS block. |
 
-**Source:** CONTEXT.md (Design System Theming), components.json, CF-BMS-Design-System.md
+**Font divergence note:** The v3_3 public website mockup uses EB Garamond for editorial serif text (hero subheadings, testimonial quotes, pull quotes, stat numbers) instead of Cormorant Garamond. The admin panel continues to use Cormorant Garamond per the admin mockup. Both fonts must be self-hosted. EB Garamond is available as `@fontsource-variable/eb-garamond`.
+
+**Source:** CONTEXT.md (Design System Theming), components.json, CF-BMS-Design-System.md, docs/club-filipino-website-v3_3.html
 
 ---
 
@@ -42,9 +46,12 @@ All values are multiples of 4px. Tailwind's default 4px-based spacing scale appl
 | sp-6 | 24px | `p-6`, `gap-6` | Standard card padding, admin content padding |
 | sp-8 | 32px | `p-8`, `gap-8` | Section gaps |
 | sp-12 | 48px | `p-12`, `gap-12` | Page content padding (admin) |
-| sp-16 | 64px | `p-16`, `gap-16` | Section separation (public site) |
+| sp-14 | 56px | `p-14`, `gap-14` | Public container horizontal padding |
+| sp-16 | 64px | `p-16`, `gap-16` | Public hero internal padding |
 
 ### Layout Dimensions
+
+#### Admin
 
 | Element | Value |
 |---------|-------|
@@ -52,14 +59,39 @@ All values are multiples of 4px. Tailwind's default 4px-based spacing scale appl
 | Admin topbar height | 56px |
 | Admin content padding | 24px (all sides) |
 | Bento grid gap | 16px (`gap-4`) |
-| Public max content width | 1200px |
-| Public container padding | 0 48px |
-| Public section padding | 96px 0 |
-| Public navbar height | 72px |
 
-Exceptions: The design system doc and HTML mockups specify 14px bento grid gap and 100px public section padding. These have been rounded to the nearest multiples of 4 (16px and 96px respectively) to comply with the 4px grid. The visual difference is 2px (bento) and 4px (sections), which is imperceptible at these scales and maintains the intended proportions.
+#### Public Website (from v3_3 mockup)
 
-**Source:** CF-BMS-Design-System.md (Spacing & Layout), CONTEXT.md (Tailwind 4px-based spacing)
+| Element | Value | Mockup Reference |
+|---------|-------|-----------------|
+| Public navbar height | 68px | `#nav { height: 68px }` |
+| Public navbar horizontal padding | 56px | `#nav { padding: 0 56px }` |
+| Public container horizontal padding | 56px | All sections use `padding: Npx 56px` |
+| Public section padding (hero) | 140px top, 80px bottom | `.hero-left { padding: 140px 64px 80px 56px }` |
+| Public section padding (about) | 140px vertical | `.about { padding: 140px 56px }` |
+| Public section padding (venues) | 120px top | `.venues { padding: 120px 0 0 }` |
+| Public section padding (packages) | 120px top, 64px bottom | `.packages-intro { padding: 120px 56px 64px }` |
+| Public section padding (loyalty) | 120px vertical | `.loyalty { padding: 120px 56px }` |
+| Public section padding (gallery) | 120px vertical | `.gallery { padding: 120px 56px }` |
+| Public section padding (testimonials) | 140px vertical | `.testimonials { padding: 140px 56px }` |
+| Public section padding (inquiry) | 100px vertical | `.inquiry-left { padding: 100px 64px }` |
+| Public footer padding | 80px top, 32px bottom | `footer { padding: 80px 56px 32px }` |
+| Venue grid gap | 2px | `.venues-grid { gap: 2px }` |
+| Gallery mosaic gap | 4px | `.gallery-mosaic { gap: 4px }` |
+| Numbers bar padding | 80px vertical | `.numbers-bar { padding: 80px 56px }` |
+
+#### Responsive Breakpoints
+
+| Breakpoint | Width | Key Changes |
+|-----------|-------|-------------|
+| Desktop | > 1024px | Full layout as specified above |
+| Tablet | <= 1024px | Padding reduces to 40px horizontal; hero/about/venues reflow |
+| Mobile | <= 768px | Single-column layouts; 24px horizontal padding; mobile drawer nav |
+| Small mobile | <= 480px | Further type-size reductions; gallery cells shrink |
+
+Exceptions: Section paddings on the public site are NOT uniform -- they vary from 80px to 140px per section as documented above. The mockup uses these exact values and they must be preserved (not normalized to a single value). Bento grid gap rounds from 14px (design system doc) to 16px for 4px grid compliance.
+
+**Source:** docs/club-filipino-website-v3_3.html (CSS), CF-BMS-Design-System.md (Spacing & Layout), CONTEXT.md (Tailwind 4px-based spacing)
 
 ---
 
@@ -67,51 +99,89 @@ Exceptions: The design system doc and HTML mockups specify 14px bento grid gap a
 
 ### Font Families
 
-| Token | Family | CSS Variable | Tailwind Utility |
-|-------|--------|--------------|------------------|
-| font-display | Playfair Display | `--font-display` | `font-display` |
-| font-editorial | Cormorant Garamond | `--font-editorial` | `font-editorial` |
-| font-sans | DM Sans | `--font-sans` | `font-sans` |
-| font-mono | System monospace | `--font-mono` | `font-mono` |
+| Token | Family | CSS Variable | Tailwind Utility | Used In |
+|-------|--------|--------------|------------------|---------|
+| font-display | Playfair Display | `--font-display` | `font-display` | Both admin and public |
+| font-editorial | Cormorant Garamond | `--font-editorial` | `font-editorial` | Admin only |
+| font-editorial-public | EB Garamond | `--font-editorial-public` | `font-garamond` | Public website only |
+| font-sans | DM Sans | `--font-sans` | `font-sans` | Both admin and public |
+| font-mono | System monospace | `--font-mono` | `font-mono` | Both (code refs) |
 
-### Type Scale (4 Sizes, 2 Weights)
+### Admin Type Scale (4 Sizes, 2 Weights)
 
 | Role | Font | Size | Weight | Line Height | Usage |
 |------|------|------|--------|-------------|-------|
 | Caption | DM Sans / System monospace | 11px | 400 | 1.4 | Timestamps, metadata, all-caps form labels, column headers, code references (BKG-XXXX, user IDs), small buttons |
 | Body | DM Sans | 13px | 400 | 1.5 | Table cells, descriptions, body copy, form inputs, default button text |
 | Heading | Cormorant Garamond | 17px | 600 | 1.3 | Card titles, section headings, page titles in topbar |
-| Display | Cormorant Garamond / Playfair Display | 32px | 600 | 1.0 | KPI stat values on dashboard cards, hero section headings (public shell) |
+| Display | Cormorant Garamond / Playfair Display | 32px | 600 | 1.0 | KPI stat values on dashboard cards |
+
+### Public Website Type Scale (from v3_3 mockup)
+
+The public site uses a richer type hierarchy than the admin panel. These sizes are derived directly from the v3_3 HTML mockup CSS.
+
+| Role | Font | Size | Weight | Line Height | Mockup Class |
+|------|------|------|--------|-------------|-------------|
+| Hero H1 | Playfair Display | clamp(52px, 5.5vw, 88px) | 400 | 1.0 | `.hero-h1` |
+| Section H2 | Playfair Display | clamp(36px, 3.5vw, 56px) | 400 | 1.1 | `.about-h2`, `.venues-h2`, `.packages-h2`, etc. |
+| Venue Name (featured) | Playfair Display | 38px | 400 | 1.2 | `.venue-card.featured .venue-name` |
+| Venue Name | Playfair Display | 28px | 400 | 1.2 | `.venue-name` |
+| Package Name | Playfair Display | 32px | 400 | 1.0 | `.pkg-name` |
+| Package Price | Playfair Display | 44px | 400 | 1.0 | `.pkg-price` |
+| Stat Number (hero) | Playfair Display | 42px | 400 | 1.0 | `.hero-stat-num` |
+| Stat Number (about) | Playfair Display | 44px | 400 | 1.0 | `.about-stat-num` |
+| Stat Number (bar) | Playfair Display | 64px | 400 | 1.0 | `.num-val` |
+| Editorial Sub | EB Garamond | 20px | 400 italic | 1.6 | `.hero-sub` |
+| Editorial Quote (featured) | EB Garamond | clamp(20px, 1.8vw, 26px) | 400 italic | 1.65 | `.testi-quote` |
+| Editorial Quote (card) | EB Garamond | 18px | 400 italic | 1.6 | `.testi-card-quote` |
+| Pull Quote | EB Garamond | 22px | 400 italic | 1.6 | `.about-pull` |
+| Body (public) | DM Sans | 15px | 300 | 1.85 | `.about-body` |
+| Body (secondary) | DM Sans | 14px | 300 | 1.8 | `.loyalty-body`, `.inq-body` |
+| Feature item | DM Sans | 13px | 400 | 1.0 | `.pkg-feat` |
+| Form input | DM Sans | 13.5px | 400 | 1.0 | `.fg input` |
+| Nav link | DM Sans | 12.5px | 400 | 1.0 | `.nav-links a` |
+| Eyebrow / Section label | DM Sans | 10px | 400-500 | 1.0 | `.hero-eyebrow span`, `.about-label span` |
+| Caption (public) | DM Sans | 9-11px | 500 | 1.0 | `.venue-cap`, `.num-lbl`, `.strip-item` |
+| Footer body | DM Sans | 13px | 400 | 1.8 | `.footer-col a` |
+| Footer sub | DM Sans | 11.5px | 400 | 1.0 | `.footer-copy` |
 
 ### Weight Rules
 
-Only two weights are used across the entire phase:
+#### Admin: 2 Weights Only
 
 | Weight | Name | Usage |
 |--------|------|-------|
 | 400 | Regular | Body copy, captions, code references, form inputs, regular text |
 | 600 | Semibold | Headings, buttons, UI labels, stat display values, active nav items |
 
-Italic is a style axis independent of weight: Cormorant Garamond italic at 400 weight is used for testimonial quotes and editorial emphasis on the public shell.
+#### Public: 3 Weights
 
-### Public Website Shell (Deferred Sizes)
+| Weight | Name | Usage |
+|--------|------|-------|
+| 300 | Light | Public body copy (15px), secondary descriptions |
+| 400 | Regular | Playfair Display headings, EB Garamond quotes, nav links, form inputs, feature items |
+| 500 | Medium | CTA buttons, eyebrow labels, caption badges, nav CTA |
 
-The public website skeleton shares the same 4-size scale above. The full public marketing type scale (72px hero, 36px section headings, 26px package names) is deferred to the phase that implements the public website content. The Phase 1 public shell skeleton uses only the Heading (17px) and Display (32px) sizes from the admin scale.
+Note: The public website mockup uses font-weight 400 for Playfair Display headings (NOT 600 or 700). The editorial luxury aesthetic relies on the typeface's inherent presence at regular weight. Bold Playfair is reserved for the nav crest (700) only.
 
 ### Typography Rules
 
-- All-caps reserved for: form labels, column headers, section badges, nav group labels (always at Caption 11px / 600)
-- Italic Cormorant reserved for: display headings (`em` tags), testimonial quotes, price notes (always at 400 weight)
+- All-caps reserved for: form labels, column headers, section badges, nav group labels, eyebrow labels, CTA buttons, venue capacity labels
+- Italic EB Garamond (public) reserved for: hero sub-heading, testimonial quotes, pull quotes, editorial emphasis (`em` tags)
+- Italic Cormorant Garamond (admin) reserved for: display headings (`em` tags), testimonial quotes, price notes
+- Letter-spacing on all-caps public elements: 2-4px (varies by element, see mockup CSS)
+- Letter-spacing on public nav links: 0.3px
+- Letter-spacing on public CTA buttons: 1.2-2px
 - Never use: Arial, Inter, Roboto, or system-ui as brand fonts
-- Minimum visible font size: 11px
+- Minimum visible font size: 9px (public site eyebrows, captions)
 
-**Source:** CF-BMS-Design-System.md (Typography), CONTEXT.md (same typography across all 3 layers)
+**Source:** CF-BMS-Design-System.md (Typography), docs/club-filipino-website-v3_3.html (CSS), CONTEXT.md (same typography across all 3 layers -- note: font family diverges for editorial serif)
 
 ---
 
 ## Color
 
-### shadcn CSS Variable Override Map
+### shadcn CSS Variable Override Map (Admin -- unchanged)
 
 The existing shadcn neutral variables in `:root` must be replaced with the CF heritage palette. This is the exact mapping.
 
@@ -162,7 +232,28 @@ The existing shadcn neutral variables in `:root` must be replaced with the CF he
 | `--cf-muted` | `#8A7D6B` | Labels, secondary text, placeholders |
 | `--cf-subtle` | `#C4B9A8` | Tertiary text, disabled states |
 
-### Semantic Colors
+### Public Website Color Tokens (from v3_3 mockup)
+
+The public website mockup uses a slightly shifted palette from the admin design system. These tokens are scoped to the PublicLayout and do NOT affect admin or portal layouts.
+
+| Token | Value | Design System Equivalent | Delta | Usage |
+|-------|-------|-------------------------|-------|-------|
+| `--ink` | `#100D08` | `--cf-text` (#1A1410) | Darker | Primary text on light backgrounds |
+| `--ink-soft` | `#2C2318` | (no equiv) | New | Secondary dark text |
+| `--gold` | `#B8924A` | `--gold` (#B8924A) | Same | Accent, CTAs, eyebrow labels |
+| `--gold-lt` | `#D4AF72` | `--gold-light` (#D4B06A) | Warmer | Button hover states, italic highlights |
+| `--gold-dim` | `#7A5E2E` | `--gold-dark` (#7A5E2E) | Same | Italic heading accent color |
+| `--navy` | `#0B1A30` | `--navy` (#0E1F3B) | Slightly darker | Hero background, inquiry panel, footer sections |
+| `--navy2` | `#152338` | `--navy-mid` (#162847) | Slightly darker | Featured package row hover |
+| `--sand` | `#F5F0E8` | `--cream` (#FAF7F2) | Warmer/darker | Section backgrounds (about numbers, gallery, inquiry) |
+| `--sand2` | `#EDE5D4` | `--cream-mid` (#F3EDE2) | Warmer/darker | Borders, dividers between sections |
+| `--sand3` | `#DDD0B8` | `--cream-warm` (#E8DCC8) | Warmer/darker | Input borders, divider accents |
+| `--white` | `#FDFAF6` | `--cream` (#FAF7F2) | Slightly warmer | Page background, card surfaces |
+| `--muted` | `#8A7B66` | `--cf-muted` (#8A7D6B) | Near-identical | Secondary text, captions |
+
+**Implementation approach:** Define public-specific tokens as CSS variables scoped under a `.public-layout` class or in the PublicLayout component's CSS. The admin design system tokens remain the source of truth for shadcn components. Public pages override specific values where the mockup diverges.
+
+### Semantic Colors (unchanged)
 
 | State | Background | Text | Usage |
 |-------|-----------|------|-------|
@@ -173,14 +264,25 @@ The existing shadcn neutral variables in `:root` must be replaced with the CF he
 
 ### 60/30/10 Color Distribution
 
+#### Admin
+
 | Role | Percentage | Color | Where |
 |------|-----------|-------|-------|
 | Dominant | 60% | `#FAF7F2` (cream) | Page background, content area, table backgrounds |
 | Secondary | 30% | `#FFFFFF` (white) cards + `#0E1F3B` (navy) sidebar | Cards, sidebar, topbar elements, nav |
 | Accent | 10% | `#B8924A` (gold) | See reserved list below |
 
+#### Public Website
+
+| Role | Percentage | Color | Where |
+|------|-----------|-------|-------|
+| Dominant | 60% | `#FDFAF6` (white) + `#F5F0E8` (sand) | Page background, light sections (about, packages, testimonials) |
+| Secondary | 30% | `#0B1A30` (navy) + `#100D08` (ink) | Hero, venues section, loyalty section, inquiry left, footer |
+| Accent | 10% | `#B8924A` (gold) | Eyebrow labels, CTA buttons, active states, tier badges, marquee strip background |
+
 ### Accent (Gold) Reserved For
 
+**Admin:**
 - Primary CTA button (`btn-gold`) -- one per screen maximum
 - Active sidebar nav item left border
 - Active tab underline indicator
@@ -191,13 +293,26 @@ The existing shadcn neutral variables in `:root` must be replaced with the CF he
 - Step indicator active dot
 - Gold button hover glow shadow
 
-**Source:** CF-BMS-Design-System.md (Colors), CONTEXT.md (heritage cream/navy/gold only)
+**Public website (additions from v3_3):**
+- Nav CTA button background ("Book an Event")
+- Hero primary CTA background ("Begin Your Inquiry")
+- Eyebrow line + text (section labels above headings)
+- Marquee strip background (full-width gold band)
+- Italic heading accent color (`.about-h2 em`, `.venues-h2 em`)
+- Focus ring on inquiry form inputs (3px gold rgba)
+- Package row border buttons (outline gold)
+- Loyalty tier "Gold" badge gradient
+- Venue capacity label text
+- Testimonial star icons
+- Footer column heading text
+
+**Source:** CF-BMS-Design-System.md (Colors), CONTEXT.md (heritage cream/navy/gold only), docs/club-filipino-website-v3_3.html (CSS)
 
 ---
 
 ## Shadows & Border Radius
 
-### Shadow Scale
+### Shadow Scale (Admin -- unchanged)
 
 | Token | Value | Usage |
 |-------|-------|-------|
@@ -208,30 +323,63 @@ The existing shadcn neutral variables in `:root` must be replaced with the CF he
 
 Rule: All shadows use `rgba(14,31,59, ...)` (navy at low opacity). Never use `rgba(0,0,0, ...)`.
 
-### Border Radius Scale
+### Shadow Scale (Public -- from v3_3 mockup)
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--sh-hero-stat` | `0 20px 60px rgba(11,26,48,.3)` | Hero floating stat card |
+| `--sh-about-accent` | `0 20px 60px rgba(11,26,48,.15)` | About section accent image |
+| `--sh-drawer` | `-20px 0 60px rgba(11,26,48,.4)` | Mobile navigation drawer |
+| `--sh-nav-pinned` | `0 1px 0 rgba(184,146,74,.18)` | Pinned navbar bottom border-like shadow |
+
+Note: Public site shadows use `rgba(11,26,48, ...)` (public navy `#0B1A30` at varying opacity), which is slightly different from the admin shadow base `rgba(14,31,59, ...)`.
+
+### Border Radius Scale (Admin -- unchanged)
 
 | Token | Value | Usage |
 |-------|-------|-------|
 | `--r-sm` | 6px | Inputs, selects, small interactive elements |
 | `--r-md` | 10px | Buttons, badges, small cards, avatars |
 | `--r-lg` | 14px | Standard cards, modals, stat cards |
-| `--r-xl` | 20px | Large featured cards (venue grid on public site) |
+| `--r-xl` | 20px | Large featured cards (admin only) |
 | pill | 999px | Status badges, filter tabs |
 
-### shadcn Radius Override
+### Border Radius (Public -- from v3_3 mockup)
+
+The public website uses dramatically sharper corners than the admin panel, reflecting an editorial/magazine aesthetic.
+
+| Element | Radius | Notes |
+|---------|--------|-------|
+| CTA buttons (`.btn-primary`, `.nav-cta`, `.pkg-btn`) | 2px | Near-square, editorial feel |
+| Form inputs and selects | 2px | Matches button radius |
+| Submit button | 2px | Consistent with form elements |
+| Venue cards | 0px | Full-bleed image cards, no rounding |
+| Gallery cells | 0px | Mosaic grid, no rounding |
+| Package rows | 0px | Full-width rows, no rounding |
+| Testimonial featured card | 0px | Large editorial block |
+| Testimonial side cards | 0px | No visible radius |
+| Loyalty tier badges | 8px | Subtle rounding on small badges |
+| Success modal | 0px | Square modal box |
+| Nav crest circle | 50% (19px) | Circular logo container |
+
+**Key divergence:** Admin uses `--r-md` (10px) for buttons and `--r-lg` (14px) for cards. Public uses 2px for buttons and 0px for most cards/panels. These are intentionally different aesthetics -- do not normalize them.
+
+### shadcn Radius Override (Admin -- unchanged)
 
 Set `--radius: 14px` in `:root` so that shadcn's computed values align:
 - `--radius-lg` = 14px (cards, modals)
 - `--radius-md` = 12px (buttons -- close to design system's 10px `--r-md`)
 - `--radius-sm` = 10px (inputs)
 
-Note: For precise design system match, override individual component radius values where needed (buttons use `--r-md` = 10px, inputs use `--r-sm` = 6px).
+Note: For precise design system match, override individual component radius values where needed (buttons use `--r-md` = 10px, inputs use `--r-sm` = 6px). Public layout components do NOT use shadcn radius values -- they use their own 2px/0px values.
 
-**Source:** CF-BMS-Design-System.md (Shadows & Border Radius)
+**Source:** CF-BMS-Design-System.md (Shadows & Border Radius), docs/club-filipino-website-v3_3.html (CSS)
 
 ---
 
 ## Motion & Animation
+
+### Transition Tokens (Admin -- unchanged)
 
 | Token | Value | Usage |
 |-------|-------|-------|
@@ -239,7 +387,14 @@ Note: For precise design system match, override individual component radius valu
 | `--t-base` | 150ms ease | Button hover, badge appear, nav item highlight, input border |
 | `--t-slow` | 250ms cubic-bezier(0.4, 0, 0.2, 1) | Card hover lift, form focus ring, sidebar active indicator |
 
-### Hover Rules (Phase 1 Relevant)
+### Public Website Easing Curves (from v3_3 mockup)
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--ease` | `cubic-bezier(0.16, 1, 0.3, 1)` | Primary public animation curve -- scroll reveals, button hovers, card interactions |
+| `--ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | Entrance-only animations |
+
+### Hover Rules (Admin -- unchanged)
 
 | Element | Hover Behavior |
 |---------|---------------|
@@ -250,6 +405,50 @@ Note: For precise design system match, override individual component radius valu
 | Input/Select | Border `--cream-warm` to `--gold`, background cream to white |
 | Sidebar nav item | Background `rgba(255,255,255,.04)`, color brightens |
 | Sidebar active | Background `rgba(184,146,74,.10)`, left border `--gold` |
+
+### Public Website Hover Rules (from v3_3 mockup)
+
+| Element | Hover Behavior |
+|---------|---------------|
+| Primary CTA (`.btn-primary`) | Background `--gold` to `--gold-lt`, `translateY(-2px)` |
+| Ghost link (`.btn-ghost-lt`) | Color brightens to white, arrow shifts right 4px |
+| Nav link | Color brightens to white, gold underline scales in from left (scaleX 0 to 1) |
+| Nav CTA | Background `--gold` to `--gold-lt`, `translateY(-1px)` |
+| Venue card | Image scales to 1.07, overlay darkens, body translates up 8px, description fades in |
+| Package row | Background shifts to `--sand` (light rows) or `--navy2` (featured row) |
+| Package button (outline) | Background fills to `--gold`, text becomes `--navy`, border solid gold |
+| Gallery cell | Image scales to 1.06, caption overlay fades in |
+| Testimonial side card | Left border becomes `--gold`, background shifts to `--sand2` |
+| Loyalty tier row | Background `rgba(255,255,255,.05)`, border `rgba(184,146,74,.2)` |
+
+### Scroll-Triggered Animations (Public -- from v3_3 mockup)
+
+| Animation | Spec | Trigger |
+|-----------|------|---------|
+| Reveal (default) | `opacity: 0 -> 1`, `translateY(40px -> 0)`, 900ms `--ease` | IntersectionObserver, threshold 0.08, rootMargin `-50px` |
+| Reveal left | `translateX(-40px -> 0)` + opacity | IntersectionObserver |
+| Reveal right | `translateX(40px -> 0)` + opacity | IntersectionObserver |
+| Reveal scale | `scale(0.94 -> 1)` + opacity | IntersectionObserver |
+| Stagger delays | 100ms increments (`.delay-1` through `.delay-5`) | Applied per element |
+
+### Continuous Animations (Public -- from v3_3 mockup)
+
+| Animation | Spec | Element |
+|-----------|------|---------|
+| Hero image zoom | `scale(1.0) -> scale(1.08)`, 20s ease-in-out infinite alternate | `.hero-img` |
+| Stat card float | `translateY(0) -> translateY(-6px) -> translateY(0)`, 4s ease-in-out infinite | `.hero-stat` |
+| Marquee scroll | `translateX(0) -> translateX(-50%)`, 40s linear infinite (pauses on hover) | `.strip-inner` |
+| Scroll indicator pulse | `opacity 0.4 -> 1 -> 0.4`, 2.4s ease-in-out infinite | `.hero-scroll-track` |
+| Scroll indicator fade-in | `opacity 0 -> 1`, 800ms ease, 1.8s delay | `.hero-scroll` |
+
+### Mobile Navigation Animation (from v3_3 mockup)
+
+| Animation | Spec |
+|-----------|------|
+| Drawer slide-in | `right: -100% -> 0`, 400ms `--ease` |
+| Drawer overlay | `display: none -> block` with backdrop-filter blur(3px) |
+| Burger transform (open) | Top bar rotates 45deg, middle fades, bottom rotates -45deg, 250ms ease |
+| Success modal scale-in | `opacity 0, scale(0.92) -> opacity 1, scale(1)`, 400ms `--ease` |
 
 ### Reduced Motion
 
@@ -262,7 +461,7 @@ Note: For precise design system match, override individual component radius valu
 }
 ```
 
-### Allowed Animations (Phase 1)
+### Allowed Animations (Phase 1 -- Admin)
 
 - Page transitions (Inertia navigate): 200ms fadeUp
 - Sidebar collapse/expand: 250ms ease
@@ -270,7 +469,7 @@ Note: For precise design system match, override individual component radius valu
 - Toast slide-in: 200ms ease
 - Skeleton shimmer: cream-mid pulse
 
-**Source:** CF-BMS-Design-System.md (Motion & Animation), CONTEXT.md (subtle transitions only)
+**Source:** CF-BMS-Design-System.md (Motion & Animation), docs/club-filipino-website-v3_3.html (CSS + JS), CONTEXT.md (subtle transitions only -- applies to admin; public is more expressive per mockup)
 
 ---
 
@@ -284,11 +483,13 @@ Note: For precise design system match, override individual component radius valu
 
 **Primary focal point on Audit Log:** Chronological audit table with timestamp column as the left anchor and the "Suspicious" danger badge drawing attention to flagged rows.
 
+**Primary focal point on Public Website:** Hero section -- Playfair Display headline at clamp(52px, 5.5vw, 88px) fills left panel, with "Begin Your Inquiry" gold CTA. The floating stat card bridges left/right hero panels as a visual anchor.
+
 ---
 
 ## Component Inventory (Phase 1)
 
-All components are shadcn-vue base with heritage theme override via CSS variables. No custom wrapper components.
+All admin components are shadcn-vue base with heritage theme override via CSS variables. No custom wrapper components. Public website components are custom Vue components matching the v3_3 mockup.
 
 ### Already Installed (Override Theme Only)
 
@@ -328,7 +529,7 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Textarea | Venue description |
 | ScrollArea | Long lists in sidepanel, audit log detail |
 
-### Custom Components to Build
+### Custom Components to Build (Admin)
 
 | Component | Spec |
 |-----------|------|
@@ -341,13 +542,33 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | CommandPalette | Wraps shadcn Command. Triggered by Cmd+K. Searches users, venues, audit entries. |
 | AccessDenied | 403 branded page with navy heading, cream background, redirect link. |
 
-**Source:** CONTEXT.md (Component Library, Audit Log Viewer, User Management), CF-BMS-Design-System.md (Components)
+### Custom Components to Build (Public Website Shell -- from v3_3 mockup)
+
+| Component | Spec |
+|-----------|------|
+| PublicNav | Fixed 68px navbar. Transparent background by default, pinned state: `rgba(11,26,48,.96)` + `backdrop-filter: blur(16px)` + gold bottom shadow. Left: crest circle (38px, gold border) + "Club Filipino" wordmark (Playfair 16px) + "Est. 1898" subtitle (9px gold uppercase). Right: nav links (Heritage, Venues, Packages, Loyalty, Gallery) + gold CTA "Book an Event". Scroll-triggered pin at 60px scrollY. |
+| PublicNavMobile | Shows at <= 768px. Replaces nav links with gold "Book" CTA + hamburger button. Hamburger animates to X on open. |
+| MobileDrawer | Right-side slide-in drawer (320px width, navy background). Contains: close button, logo, nav links (Playfair 22px), "Book an Event" CTA, footer contact info. Overlay: `rgba(11,26,48,.6)` + blur(3px). Body scroll locks when open. |
+| PublicHero | Full-bleed split layout. Left: navy background with diagonal clip-path (`polygon(0 0, 100% 0, 88% 100%, 0 100%)`), hatched overlay pattern, eyebrow + h1 + sub + CTAs. Right: full-bleed image with zoom animation + gradient overlay. Floating stat card positioned `absolute` bridging both panels (`bottom: 56px`, `left: calc(50% - 90px)`). Mobile: single-column, image as background, gradient overlay, bottom-aligned text. |
+| MarqueeStrip | Full-width gold background band. Infinite scrolling text (40s linear). Items: event type names separated by diamond glyphs. Pauses on hover. |
+| SectionLabel | Reusable eyebrow component: 32px gold line + 10px uppercase gold text, 3.5px letter-spacing. Used above every section heading. |
+| VenueGrid | Asymmetric CSS grid (`1.6fr 1fr 1fr`, rows `380px 280px`, gap 2px). Featured card spans 2 rows. Wide card spans 2 columns. Each card: background image with zoom-on-hover, gradient overlay, capacity label, Playfair name, description (hidden until hover), pill tag. Tablet: 2-column. Mobile: single-column stacked (240px each). |
+| NumbersBar | Sand background, 4-column stats grid. Vertical dividers between items. Each: Playfair 64px number + 11px uppercase label. Mobile: 2-column grid. |
+| PackageRow | Full-width 3-column grid (`1fr 2fr 1fr`). Left: tier label + Playfair name. Center: feature list with gold dash prefixes. Right: Playfair price + "per person" note + outline button. `.featured` variant: navy background, white text, gold price, filled gold button. Mobile: single-column stack. |
+| LoyaltySection | Dark ink background with decorative star watermark. 2-column layout. Left: heading + body + CTA. Right: 5 tier rows (badge gradient + name + points + benefit). |
+| GalleryMosaic | Asymmetric 4-column CSS grid with 3 rows (280/200/240px), 4px gap. 9 cells with explicit grid placements (2 tall, 1 wide, 6 standard). Images zoom on hover with caption overlay fade-in. Tablet: 3-column. Mobile: 2-column with bottom cells hidden. |
+| TestimonialLayout | 2-column grid (1.5fr 1fr). Left: navy featured card with decorative quote mark, star rating, EB Garamond quote, author. Right: 3 stacked sand cards with left-border hover accent. Mobile: single-column. |
+| InquirySection | 2-column split. Left: navy panel with heading, body text, 3 numbered highlights (gold-bordered number boxes). Right: sand background form with 8 fields (2 rows of paired inputs, 4 single inputs, 1 textarea, 1 checkbox, submit button). Focus: gold border + `0 0 0 3px rgba(184,146,74,.1)` box-shadow. Submit: navy background, white text, 11.5px uppercase. Mobile: form first (order 1), info second (order 2). |
+| PublicFooter | Ink background. 4-column grid (1.8fr 1fr 1fr 1fr). Brand column: Playfair name + gold subtitle + body text. Link columns: gold h4 headings + white/38% opacity links. Bottom: border-top divider + copyright + policy links. Mobile: single-column. |
+| SuccessModal | Centered modal with `rgba(11,26,48,.75)` backdrop + blur(6px). White box (440px max-width, 56px padding). Icon + Playfair heading + body + navy close button. Scale-in animation (0.92 -> 1). Click-outside-to-close. |
+
+**Source:** CONTEXT.md (Component Library, Audit Log Viewer, User Management), CF-BMS-Design-System.md (Components), docs/club-filipino-website-v3_3.html (full markup + CSS)
 
 ---
 
 ## Copywriting Contract
 
-### User Management Screen
+### User Management Screen (unchanged)
 
 | Element | Copy |
 |---------|------|
@@ -365,7 +586,7 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Search placeholder | "Search users by name or email..." |
 | Role badge labels | "Super Admin", "Events Coordinator", "F&B Manager", "Accounting Staff", "Staff", "Client" |
 
-### Venue Configuration Screen
+### Venue Configuration Screen (unchanged)
 
 | Element | Copy |
 |---------|------|
@@ -382,7 +603,7 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Remove venue confirm button | "Remove Venue" |
 | Remove venue cancel button | "Keep Venue" |
 
-### Audit Log Screen
+### Audit Log Screen (unchanged)
 
 | Element | Copy |
 |---------|------|
@@ -396,7 +617,7 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Refresh button | "Refresh Log" |
 | Error: export failed | "Could not generate the export file. Please try again or reduce the date range." |
 
-### Authentication (WorkOS AuthKit)
+### Authentication (WorkOS AuthKit) (unchanged)
 
 | Element | Copy |
 |---------|------|
@@ -405,7 +626,7 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | 403 Access Denied body | "You do not have permission to view this page. Contact your administrator if you believe this is an error." |
 | 403 redirect link | "Return to Dashboard" |
 
-### Dashboard (Placeholder)
+### Dashboard (Placeholder) (unchanged)
 
 | Element | Copy |
 |---------|------|
@@ -415,7 +636,165 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 | Empty upcoming events | "No upcoming events" |
 | Empty upcoming body | "Events will appear here once bookings are created." |
 
-### Global
+### Public Website Shell (from v3_3 mockup -- NEW)
+
+#### Navigation
+
+| Element | Copy |
+|---------|------|
+| Logo wordmark | "Club Filipino" |
+| Logo subtitle | "Est. 1898 . Makati" |
+| Nav links | "Heritage", "Venues", "Packages", "Loyalty", "Gallery" |
+| Nav CTA | "Book an Event" |
+| Mobile nav CTA | "Book" |
+| Mobile drawer CTA | "Book an Event" (with arrow) |
+| Drawer footer line 1 | "(02) 8810-0000" |
+| Drawer footer line 2 | "events@clubfilipino.com" |
+
+#### Hero Section
+
+| Element | Copy |
+|---------|------|
+| Eyebrow | "Heritage Grand Venue . Makati City" |
+| Headline | "Where Every Occasion Becomes a Legacy" ("Legacy" in italic gold) |
+| Background year watermark | "1898" |
+| Sub-heading | "Over a century of Filipino hospitality, crafted for your most memorable celebrations" |
+| Primary CTA | "Begin Your Inquiry" |
+| Secondary CTA | "Explore Venues" (with arrow) |
+| Stat card number | "1,200+" |
+| Stat card label | "EVENTS PER YEAR" |
+| Scroll indicator | "Discover" |
+
+#### Marquee Strip
+
+| Element | Copy |
+|---------|------|
+| Items (cycling) | "Weddings & Receptions", "Debut Celebrations", "Corporate Galas", "Silver & Golden Anniversaries", "Cocktail Receptions", "Product Launches", "Award Ceremonies" |
+
+#### About Section
+
+| Element | Copy |
+|---------|------|
+| Section label | "Our Heritage" |
+| Heading | "More Than a Venue. A Living Tradition." ("A Living Tradition." in italic gold-dim) |
+| Pull quote | "The backdrop of Manila's most precious family stories for over a century -- and we intend to keep it that way." |
+| Body | "Established in 1898 at the heart of Makati City, Club Filipino is one of the Philippines' most storied private social clubs. Our banquet halls have witnessed thousands of weddings, debuts, anniversaries, and milestones -- each orchestrated with the quiet precision of a team devoted entirely to Filipino hospitality." |
+| Stats | "125+" / "Years of service", "4" / "Distinct venues", "500" / "Max capacity" |
+| Badge | "1898" / "Founded in Makati" |
+| Background watermark | "1898" |
+
+#### Venues Section
+
+| Element | Copy |
+|---------|------|
+| Section label | "Our Function Spaces" |
+| Heading | "Four Distinct Venues, One Timeless Club" ("One Timeless Club" in italic gold-lt) |
+| Sub-text | "From intimate gatherings to grand receptions of 500 -- each space is designed to elevate every occasion." |
+| Grand Ballroom | Cap: "Up to 500 pax", Desc: "Crystal chandeliers, grand stage, full AV infrastructure -- our crown jewel for the most celebrated occasions in Makati.", Pill: "Weddings . Debuts . Galas" |
+| Garden Terrace | Cap: "Up to 200 pax", Desc: "Al-fresco elegance beneath an open sky.", Pill: "Social Events . Cocktails" |
+| Manila Room | Cap: "Up to 250 pax", Pill: "Corporate" |
+| Board Room | Cap: "Up to 60 pax", Pill: "Meetings" |
+
+#### Numbers Bar
+
+| Element | Copy |
+|---------|------|
+| Items | "125+" / "Years of Heritage", "4" / "Distinct Venues", "500" / "Max Capacity (pax)", "1,200+" / "Events Per Year" |
+
+#### Packages Section
+
+| Element | Copy |
+|---------|------|
+| Section label | "Event Packages" |
+| Heading | "Curated for Every Occasion & Scale" ("Occasion & Scale" in italic gold-dim) |
+| Silver | Tier: "Silver Collection", Features: "4-course buffet dinner", "Softdrinks & juices", "Basic linen setup", "PA & microphone", "On-site coordinator", "Min. 50 pax", Price: "P1,200" / "per person", CTA: "Request Quote" |
+| Gold (featured) | Tier: "Gold Collection -- Most Popular", Features: "5-course buffet dinner", "Free-flow softdrinks", "Cocktail hour", "Premium centerpieces", "Full sound system", "LED screen & projector", "Min. 80 pax", Price: "P1,800" / "per person", CTA: "Request Quote" |
+| Diamond | Tier: "Diamond Collection", Features: "7-course plated dinner", "Free-flow wines & spirits", "Full floral & decor", "Premium AV & lighting", "Wedding cake included", "Bridal suite access", "White-glove service", "Min. 100 pax", Price: "P2,800" / "per person", CTA: "Request Quote" |
+| Footer note | "All prices are VAT-exclusive. Custom packages available. Member discounts apply automatically." |
+
+#### Loyalty Section
+
+| Element | Copy |
+|---------|------|
+| Section label | "Member Loyalty Program" |
+| Heading | "Every Event Earns Timeless Rewards" ("Timeless Rewards" in italic gold-lt) |
+| Body | "Club Filipino's Loyalty Program rewards your patronage with points that unlock complimentary upgrades, free services, and exclusive privileges -- automatically applied to every booking." |
+| CTA | "Join as Member" |
+| Tiers | Bronze: "0 -- 4,999 pts" / "5% off packages", Silver: "5,000 -- 14,999 pts" / "Free floral upgrade", Gold: "15,000 -- 34,999 pts" / "10% off + venue upgrade", Platinum: "35,000 -- 74,999 pts" / "15% off + live music", Diamond: "75,000+ pts" / "Free Silver package / year" |
+
+#### Gallery Section
+
+| Element | Copy |
+|---------|------|
+| Section label | "Gallery" |
+| Heading | "Captured Moments" ("Moments" in italic gold-dim) |
+| Captions | "Grand Ballroom", "Bridal Entrance", "Floral Centrepiece", "Garden Terrace", "Fine Dining", "Debut Setup", "Table Settings", "Reception -- Manila Room", "Cocktail Hour" |
+
+#### Testimonials Section
+
+| Element | Copy |
+|---------|------|
+| Section label | "Client Stories" |
+| Heading | "Memories Told by Our Guests" ("Our Guests" in italic gold-dim) |
+| Featured quote | "Club Filipino gave us a wedding that felt like it had been crafted just for us. Every element was handled with such grace and precision -- our guests are still talking about it months later. We couldn't have imagined it elsewhere." |
+| Featured author | "Maria & Jose Santos" |
+| Featured event | "Wedding Reception . Grand Ballroom . March 2025" |
+| Card 1 quote | "Our corporate guests from abroad were genuinely impressed. The Manila Room setup was flawless -- exactly what a 200-pax annual dinner demands." |
+| Card 1 author | "Christine Lim -- Events Head, BPI" |
+| Card 1 event | "Annual Corporate Dinner . March 2025" |
+| Card 2 quote | "My daughter's debut was a fairytale. The Diamond package gave us everything -- and the styling team understood our vision from the very first meeting." |
+| Card 2 author | "Carmen Dela Cruz" |
+| Card 2 event | "Debut Celebration . January 2025" |
+| Card 3 quote | "The Garden Terrace at dusk was absolutely magical. The team was attentive without being intrusive -- the mark of truly exceptional service." |
+| Card 3 author | "Roberto & Lita Reyes" |
+| Card 3 event | "Silver Anniversary . December 2024" |
+
+#### Inquiry Form
+
+| Element | Copy |
+|---------|------|
+| Section label | "Begin Your Event" |
+| Heading | "Let's Create Something Extraordinary" ("Something Extraordinary" in italic gold-lt) |
+| Body | "Fill in your details and our events team will reach out within 24 hours with your personalised proposal." |
+| Highlight 1 | "01" / "Response within 24 hours" / "Available Monday--Saturday for all inquiries." |
+| Highlight 2 | "02" / "Real-time availability check" / "Venue confirmed as part of the first consultation." |
+| Highlight 3 | "03" / "Member privileges applied" / "Priority booking, exclusive rates, loyalty points from day one." |
+| Form title | "Event Inquiry" |
+| Form subtitle | "All fields marked * are required. We'll respond within 24 hours." |
+| Field labels | "First Name *", "Last Name *", "Email Address *", "Mobile Number *", "Event Type *", "Preferred Venue", "Preferred Date", "Expected Guests", "Package Interest", "Additional Notes" |
+| Placeholders | "Juan", "dela Cruz", "you@email.com", "+63 9XX XXX XXXX", "Select...", "e.g. 150", "Vision, theme, dietary needs, special requests..." |
+| Event type options | "Wedding Reception", "Debut", "Corporate Dinner", "Anniversary", "Birthday", "Gala Banquet", "Other" |
+| Venue options | "Grand Ballroom", "Garden Terrace", "Manila Room", "Board Room", "Not sure yet" |
+| Package options | "Silver -- P1,200/pax", "Gold -- P1,800/pax", "Diamond -- P2,800/pax", "Custom / Not sure" |
+| Checkbox | "I am a Club Filipino member and would like member pricing applied." |
+| Submit button | "Submit Inquiry" (with arrow) |
+
+#### Success Modal
+
+| Element | Copy |
+|---------|------|
+| Icon | envelope emoji |
+| Heading | "Inquiry Received" |
+| Body | "Thank you for reaching out to Club Filipino. Our events team will review your inquiry and contact you within 24 hours with availability and your personalised proposal." |
+| Close button | "Close" |
+
+#### Footer
+
+| Element | Copy |
+|---------|------|
+| Brand name | "Club Filipino" |
+| Brand subtitle | "Grand Banquet & Events . Est. 1898" |
+| Brand body | "A heritage institution dedicated to the art of Filipino hospitality. Located in the heart of Makati City, San Lorenzo Village." |
+| Column 1 heading | "Venues" |
+| Column 1 links | "Grand Ballroom", "Garden Terrace", "Manila Room", "Board Room" |
+| Column 2 heading | "Events" |
+| Column 2 links | "Weddings", "Debuts", "Corporate", "Loyalty Program" |
+| Column 3 heading | "Contact" |
+| Column 3 content | "Pasay Road cor. Roxas Blvd, San Lorenzo Village, Makati City, 1223" / "(02) 8810-0000" / "events@clubfilipino.com" |
+| Copyright | "2025 Club Filipino. All rights reserved." |
+| Policy links | "Privacy Policy", "Terms of Use", "Sitemap" |
+
+### Global (unchanged)
 
 | Element | Copy |
 |---------|------|
@@ -427,13 +806,13 @@ All components are shadcn-vue base with heritage theme override via CSS variable
 
 Note: Each destructive confirmation dialog specifies its own cancel and confirm button copy above. There is no generic "Cancel" button -- every dialog cancel names what is being preserved or the navigation intent.
 
-**Source:** CONTEXT.md (User Management, Venue Configuration, Audit Log Viewer, Admin Navigation), REQUIREMENTS.md (AUTH-05, AUTH-07, VNUE-01 through VNUE-05, AUDT-01 through AUDT-05)
+**Source:** CONTEXT.md (User Management, Venue Configuration, Audit Log Viewer, Admin Navigation), REQUIREMENTS.md (AUTH-05, AUTH-07, VNUE-01 through VNUE-05, AUDT-01 through AUDT-05), docs/club-filipino-website-v3_3.html (HTML content)
 
 ---
 
 ## Layout Shells
 
-### AdminLayout
+### AdminLayout (unchanged)
 
 - Fixed 248px navy sidebar on left
 - 56px topbar with: breadcrumbs (left), Cmd+K search trigger (center), user menu (right: avatar + name + role badge + dropdown)
@@ -442,21 +821,62 @@ Note: Each destructive confirmation dialog specifies its own cancel and confirm 
 - Sidebar groups: 7 independently collapsible, state persisted in localStorage
 - Sidebar shows only modules accessible to current user's role
 
-### PortalLayout (Skeleton)
+### PortalLayout (Skeleton -- unchanged)
 
 - Simplified horizontal nav bar
 - Cream background
 - Centered content container (max-width 1200px)
 - Placeholder page: "Client Portal coming soon"
 
-### PublicLayout (Skeleton)
+### PublicLayout (from v3_3 mockup -- UPDATED)
 
-- 72px transparent-to-navy navbar
-- Full-width content area
-- Footer with heritage styling
-- Placeholder page: "Club Filipino website coming soon"
+The public website layout is a full-page marketing site with section-based scrolling. The v3_3 mockup defines the complete structural contract.
 
-**Source:** CONTEXT.md (Layout Architecture, Admin Navigation)
+#### Navigation Bar
+
+- Fixed position, 68px height, z-index 100
+- Horizontal padding: 56px (desktop), 32px (tablet), 20px (mobile)
+- Default state: fully transparent background
+- Pinned state (after 60px scroll): `rgba(11,26,48,.96)` background + `backdrop-filter: blur(16px)` + gold bottom shadow
+- Transition: background and box-shadow at 400ms ease
+- Left: crest circle (38px diameter, 1.5px gold border, "CF" in Playfair 13px 700) + wordmark ("Club Filipino" Playfair 16px white + "Est. 1898 . Makati" 9px gold uppercase 3px letter-spacing)
+- Right: 5 nav links (12.5px DM Sans 400, white/65% opacity, 40px gap) + gold CTA button
+- Nav link hover: color to white, gold underline animates in from left (scaleX)
+- At 768px: nav links hidden, replaced by gold "Book" mini-CTA + hamburger button
+- Hamburger: 3 bars (22px wide, 1.5px height, white/75%), animates to X when open
+
+#### Mobile Drawer
+
+- Right-side slide-in panel: 320px width (or 90vw max), full viewport height
+- Navy background
+- Content: close button (top-right) + logo + Playfair 22px nav links + "Book an Event" CTA + footer contact info
+- Backdrop overlay: `rgba(11,26,48,.6)` + blur(3px)
+- Body scroll locks when drawer is open
+- Slide-in: 400ms with `--ease` curve
+
+#### Page Sections (scroll order)
+
+1. **Hero** -- full-viewport, 2-column split (navy text-left with clip-path, full-bleed image right)
+2. **Marquee Strip** -- full-width gold band with scrolling event types
+3. **About** -- 2-column asymmetric (text left, overlapping images right), white background
+4. **Venues** -- navy background, asymmetric image grid (4 venues)
+5. **Numbers Bar** -- sand background, 4-column stat display
+6. **Packages** -- white background, full-width rows (Silver, Gold featured, Diamond)
+7. **Loyalty** -- ink/dark background, 2-column (info left, tier cards right)
+8. **Gallery** -- sand background, asymmetric mosaic grid (9 images)
+9. **Testimonials** -- white background, featured quote + side cards
+10. **Inquiry** -- 2-column split (navy info left, sand form right)
+11. **Footer** -- ink background, 4-column links
+
+#### Footer
+
+- Ink (#100D08) background with gold top border (`rgba(184,146,74,.1)`)
+- 4-column grid (1.8fr 1fr 1fr 1fr) with 56px gap
+- Bottom bar: border-top divider + copyright (left) + policy links (right)
+- Padding: 80px top, 56px horizontal, 32px bottom
+- Mobile: single-column, centered bottom bar
+
+**Source:** CONTEXT.md (Layout Architecture, Admin Navigation), docs/club-filipino-website-v3_3.html (complete layout structure)
 
 ---
 
@@ -466,7 +886,7 @@ Note: Each destructive confirmation dialog specifies its own cancel and confirm 
 |----------|-------------|-------------|
 | shadcn-vue official | button, card, dialog, input, select, checkbox, label, badge, skeleton, avatar, breadcrumb, sidebar, dropdown-menu, separator, tooltip, collapsible, alert, spinner, navigation-menu, table, sheet, tabs, command, calendar, toast (sonner), pagination, switch, textarea, scroll-area | not required |
 
-No third-party registries declared. All components sourced from the official shadcn-vue registry.
+No third-party registries declared. All components sourced from the official shadcn-vue registry. Public website components are custom-built Vue components (not from any registry).
 
 **Source:** CONTEXT.md (Component Library -- "Lucide icons as base icon set"), components.json (iconLibrary: "lucide")
 
@@ -485,8 +905,33 @@ No third-party registries declared. All components sourced from the official sha
 
 ---
 
+## Revision History
+
+### Rev 2 -- 2026-03-17 (v3_3 mockup update)
+
+**Trigger:** Public website mockup updated from v2_2 to v3_3 (`docs/club-filipino-website-v3_3.html`).
+
+**Sections changed and rationale:**
+
+| Section | Change | Why |
+|---------|--------|-----|
+| Design System | Added EB Garamond as public-only editorial font alongside Cormorant Garamond (admin). Added `@fontsource-variable/eb-garamond` dependency. | v3_3 mockup uses EB Garamond (`font-family: 'EB Garamond'`) instead of Cormorant Garamond for all editorial serif text on the public site. |
+| Spacing Scale | Added sp-14 (56px) token. Replaced single "public section padding: 96px 0" with per-section padding table (80-140px). Changed public navbar height from 72px to 68px. Removed "Public max content width: 1200px" (public site is full-bleed, not max-width contained). | v3_3 uses 56px horizontal padding everywhere, 68px nav height, and full-bleed sections with varying vertical padding. Previous spec assumed uniform section padding. |
+| Typography | Split into Admin and Public type scales. Added full public type hierarchy (14 sizes from 9px captions to clamp 88px hero). Added weight 300 (Light) for public body text. Documented letter-spacing values. | v3_3 mockup uses a much richer type scale than the admin panel, with weight 300 for body text and various clamp() responsive sizes. Previous spec deferred public sizes. |
+| Color | Added "Public Website Color Tokens" subsection with --ink, --sand, --sand2, --sand3 variants. Added public 60/30/10 distribution. Expanded gold accent reserved-for list with 11 public-specific uses. | v3_3 uses a shifted palette (darker ink, warmer sand tones, slightly different navy) from the admin design system tokens. These are intentional stylistic differences between platforms. |
+| Shadows & Border Radius | Added "Public" shadow tokens (hero-stat, about-accent, drawer, nav-pinned). Added complete public border radius table showing 2px buttons and 0px cards. Documented aesthetic divergence from admin (10px/14px vs 2px/0px). | v3_3 uses dramatically sharper corners (2px buttons, 0px cards) compared to admin's rounded aesthetic. New shadows use public navy rgba base. |
+| Motion & Animation | Added public easing curves (--ease, --ease-in). Added public hover rules table (10 elements). Added scroll-triggered animations spec (reveal, stagger). Added continuous animations (hero zoom, stat float, marquee). Added mobile drawer animation. | v3_3 is significantly more animated than the admin panel -- scroll reveals, parallax, marquee, floating elements. Previous spec only covered admin transitions. |
+| Focal Point | Added public website focal point description. | New section for completeness. |
+| Component Inventory | Added 14 public website custom components (PublicNav, MobileDrawer, PublicHero, MarqueeStrip, SectionLabel, VenueGrid, NumbersBar, PackageRow, LoyaltySection, GalleryMosaic, TestimonialLayout, InquirySection, PublicFooter, SuccessModal). | v3_3 defines complete page structure requiring these components. Previous spec only listed "PublicHeader" and "PublicFooter". |
+| Copywriting | Added complete public website copy from v3_3 HTML: navigation, hero, marquee, about, venues, numbers, packages, loyalty, gallery, testimonials, inquiry form, success modal, footer. | v3_3 contains all final copy for the public website. Previous spec had no public copy. |
+| Layout Shells > PublicLayout | Replaced 3-line skeleton description with complete structural specification: nav bar, mobile drawer, 11 page sections, footer. | v3_3 provides the full public layout structure. Previous spec only said "72px transparent-to-navy navbar, full-width content area, footer, placeholder page." |
+
+**Sections NOT changed:** Design System (tool/preset/component-library unchanged), Admin spacing/typography/color/shadows (unchanged), AdminLayout (unchanged), PortalLayout (unchanged), Registry Safety (unchanged), all admin copywriting sections (unchanged), all admin component inventory sections (unchanged).
+
+---
+
 *Phase: 01-foundation-configuration*
 *UI-SPEC created: 2026-03-17*
-*UI-SPEC revised: 2026-03-17*
+*UI-SPEC revised: 2026-03-17 (Rev 2 -- v3_3 mockup update)*
 *Design system reference: docs/CF-BMS-Design-System.md*
 *HTML mockup references: docs/club-filipino-admin-v2_3.html, docs/club-filipino-website-v3_3.html*
