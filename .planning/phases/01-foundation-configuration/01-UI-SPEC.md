@@ -46,7 +46,6 @@ All values are multiples of 4px. Tailwind's default 4px-based spacing scale appl
 | sp-6 | 24px | `p-6`, `gap-6` | Standard card padding, admin content padding |
 | sp-8 | 32px | `p-8`, `gap-8` | Section gaps |
 | sp-12 | 48px | `p-12`, `gap-12` | Page content padding (admin) |
-| sp-14 | 56px | `p-14`, `gap-14` | Public container horizontal padding |
 | sp-16 | 64px | `p-16`, `gap-16` | Public hero internal padding |
 
 ### Layout Dimensions
@@ -65,8 +64,8 @@ All values are multiples of 4px. Tailwind's default 4px-based spacing scale appl
 | Element | Value | Mockup Reference |
 |---------|-------|-----------------|
 | Public navbar height | 68px | `#nav { height: 68px }` |
-| Public navbar horizontal padding | 56px | `#nav { padding: 0 56px }` |
-| Public container horizontal padding | 56px | All sections use `padding: Npx 56px` |
+| Public navbar horizontal padding | 56px (`p-[56px]`) | `#nav { padding: 0 56px }` — layout constant, not a spacing token |
+| Public container horizontal padding | 56px (`px-[56px]`) | All sections use `padding: Npx 56px` — layout constant, not a spacing token |
 | Public section padding (hero) | 140px top, 80px bottom | `.hero-left { padding: 140px 64px 80px 56px }` |
 | Public section padding (about) | 140px vertical | `.about { padding: 140px 56px }` |
 | Public section padding (venues) | 120px top | `.venues { padding: 120px 0 0 }` |
@@ -116,34 +115,18 @@ Exceptions: Section paddings on the public site are NOT uniform -- they vary fro
 | Heading | Cormorant Garamond | 17px | 600 | 1.3 | Card titles, section headings, page titles in topbar |
 | Display | Cormorant Garamond / Playfair Display | 32px | 600 | 1.0 | KPI stat values on dashboard cards |
 
-### Public Website Type Scale (from v3_3 mockup)
+### Public Website Type Scale (from v3_3 mockup — 4 Tiers)
 
-The public site uses a richer type hierarchy than the admin panel. These sizes are derived directly from the v3_3 HTML mockup CSS.
+The public site uses the same 4-tier architecture as the admin panel, but with different size ranges suited to a marketing page. Exact pixel values within each tier are derived from the v3_3 HTML mockup CSS — the executor MUST read `docs/club-filipino-website-v3_3.html` for per-element sizes.
 
-| Role | Font | Size | Weight | Line Height | Mockup Class |
-|------|------|------|--------|-------------|-------------|
-| Hero H1 | Playfair Display | clamp(52px, 5.5vw, 88px) | 400 | 1.0 | `.hero-h1` |
-| Section H2 | Playfair Display | clamp(36px, 3.5vw, 56px) | 400 | 1.1 | `.about-h2`, `.venues-h2`, `.packages-h2`, etc. |
-| Venue Name (featured) | Playfair Display | 38px | 400 | 1.2 | `.venue-card.featured .venue-name` |
-| Venue Name | Playfair Display | 28px | 400 | 1.2 | `.venue-name` |
-| Package Name | Playfair Display | 32px | 400 | 1.0 | `.pkg-name` |
-| Package Price | Playfair Display | 44px | 400 | 1.0 | `.pkg-price` |
-| Stat Number (hero) | Playfair Display | 42px | 400 | 1.0 | `.hero-stat-num` |
-| Stat Number (about) | Playfair Display | 44px | 400 | 1.0 | `.about-stat-num` |
-| Stat Number (bar) | Playfair Display | 64px | 400 | 1.0 | `.num-val` |
-| Editorial Sub | EB Garamond | 20px | 400 italic | 1.6 | `.hero-sub` |
-| Editorial Quote (featured) | EB Garamond | clamp(20px, 1.8vw, 26px) | 400 italic | 1.65 | `.testi-quote` |
-| Editorial Quote (card) | EB Garamond | 18px | 400 italic | 1.6 | `.testi-card-quote` |
-| Pull Quote | EB Garamond | 22px | 400 italic | 1.6 | `.about-pull` |
-| Body (public) | DM Sans | 15px | 300 | 1.85 | `.about-body` |
-| Body (secondary) | DM Sans | 14px | 300 | 1.8 | `.loyalty-body`, `.inq-body` |
-| Feature item | DM Sans | 13px | 400 | 1.0 | `.pkg-feat` |
-| Form input | DM Sans | 13.5px | 400 | 1.0 | `.fg input` |
-| Nav link | DM Sans | 12.5px | 400 | 1.0 | `.nav-links a` |
-| Eyebrow / Section label | DM Sans | 10px | 400-500 | 1.0 | `.hero-eyebrow span`, `.about-label span` |
-| Caption (public) | DM Sans | 9-11px | 500 | 1.0 | `.venue-cap`, `.num-lbl`, `.strip-item` |
-| Footer body | DM Sans | 13px | 400 | 1.8 | `.footer-col a` |
-| Footer sub | DM Sans | 11.5px | 400 | 1.0 | `.footer-copy` |
+| Role | Font | Size Range | Weight | Line Height | Covers |
+|------|------|-----------|--------|-------------|--------|
+| Display | Playfair Display | clamp(28px, 5.5vw, 88px) | 400 | 1.0–1.2 | Hero H1, section H2s, venue names, package names, prices, stat numbers. Exact sizes per element in mockup CSS. |
+| Editorial | EB Garamond | clamp(18px, 1.8vw, 26px) | 400 italic | 1.6–1.65 | Hero sub-heading, testimonial quotes, pull quotes, editorial emphasis. |
+| Body | DM Sans | 14–15px | 400 | 1.8–1.85 | About body, loyalty body, inquiry body, package features, form inputs, footer links. |
+| Label | DM Sans | 9–13px | 400 | 1.0–1.8 | Nav links, eyebrow labels, captions, venue capacity badges, footer copy, marquee items. |
+
+**Implementation note:** The v3_3 mockup uses many specific pixel values within each tier (e.g., Display tier ranges from 28px venue names to 88px hero headline). These are implementation details derived from the mockup CSS, not separate design contract sizes. The executor should reference `docs/club-filipino-website-v3_3.html` directly for per-element values within each tier.
 
 ### Weight Rules
 
@@ -154,15 +137,14 @@ The public site uses a richer type hierarchy than the admin panel. These sizes a
 | 400 | Regular | Body copy, captions, code references, form inputs, regular text |
 | 600 | Semibold | Headings, buttons, UI labels, stat display values, active nav items |
 
-#### Public: 3 Weights
+#### Public: 2 Weights
 
 | Weight | Name | Usage |
 |--------|------|-------|
-| 300 | Light | Public body copy (15px), secondary descriptions |
-| 400 | Regular | Playfair Display headings, EB Garamond quotes, nav links, form inputs, feature items |
-| 500 | Medium | CTA buttons, eyebrow labels, caption badges, nav CTA |
+| 300 | Light | Public body copy (14–15px), secondary descriptions, editorial body text |
+| 400 | Regular | Playfair Display headings, EB Garamond quotes, nav links, form inputs, feature items, CTA buttons (visual weight achieved via uppercase + letter-spacing, not font-weight), eyebrow labels, caption badges |
 
-Note: The public website mockup uses font-weight 400 for Playfair Display headings (NOT 600 or 700). The editorial luxury aesthetic relies on the typeface's inherent presence at regular weight. Bold Playfair is reserved for the nav crest (700) only.
+Note: The public website mockup uses font-weight 400 for Playfair Display headings (NOT 600 or 700). The editorial luxury aesthetic relies on the typeface's inherent presence at regular weight. CTA buttons use weight 400 with uppercase and 1.2–2px letter-spacing for emphasis rather than a heavier weight. Bold Playfair is reserved for the nav crest (700, which is part of the logo — not a text weight).
 
 ### Typography Rules
 
@@ -768,6 +750,8 @@ All admin components are shadcn-vue base with heritage theme override via CSS va
 | Package options | "Silver -- P1,200/pax", "Gold -- P1,800/pax", "Diamond -- P2,800/pax", "Custom / Not sure" |
 | Checkbox | "I am a Club Filipino member and would like member pricing applied." |
 | Submit button | "Submit Inquiry" (with arrow) |
+| Validation error | "Please review the highlighted fields before submitting." |
+| Server error | "We could not submit your inquiry. Please try again or contact us at events@clubfilipino.com." |
 
 #### Success Modal
 
@@ -776,7 +760,7 @@ All admin components are shadcn-vue base with heritage theme override via CSS va
 | Icon | envelope emoji |
 | Heading | "Inquiry Received" |
 | Body | "Thank you for reaching out to Club Filipino. Our events team will review your inquiry and contact you within 24 hours with availability and your personalised proposal." |
-| Close button | "Close" |
+| Close button | "Back to Site" |
 
 #### Footer
 
