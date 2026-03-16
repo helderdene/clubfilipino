@@ -34,15 +34,16 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Admin can configure each of the 4 venues (Grand Ballroom, Garden Terrace, Manila Room, Board Room) with capacities per setup type, pricing, block-out dates, and event type restrictions
   4. Every CRUD action across the system is recorded in a non-editable audit log with who/what/when/IP, filterable by date, user, role, module, and action type, and exportable to PDF/Excel
   5. All three platform layers (Admin, Client Portal, Public Website) render correctly with the heritage navy/gold design system at desktop, laptop, and tablet viewports
-**Plans**: 6 plans
+**Plans**: 7 plans
 
 Plans:
 - [ ] 01-01-PLAN.md -- Design system foundation: install deps, CSS tokens, fonts, remove dark mode
 - [ ] 01-02-PLAN.md -- Database foundation: models, migrations, enums, seeders for roles, venues, audit
 - [ ] 01-03-PLAN.md -- Layout shells: admin sidebar, dashboard, command palette, portal/public skeletons
-- [ ] 01-04-PLAN.md -- Auth & RBAC: middleware, user management CRUD, session monitoring
+- [ ] 01-04-PLAN.md -- Auth & RBAC: middleware, user management backend, session monitoring
 - [ ] 01-05-PLAN.md -- Venue configuration: tabbed UI, capacities, block-outs, photos
 - [ ] 01-06-PLAN.md -- Audit log: observer, suspicious detection, viewer, PDF/Excel export
+- [ ] 01-07-PLAN.md -- User management frontend: CfTable, SlideOverPanel, StatusBadge, FilterBar, users page
 
 ### Phase 2: Core Booking & Calendar
 **Goal**: Events Coordinators can create complete event bookings through a multi-step wizard with real-time venue conflict detection, view all events on a color-coded calendar, and manage tiered menu packages
@@ -183,7 +184,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Configuration | 0/6 | Planning complete | - |
+| 1. Foundation & Configuration | 0/7 | Planning complete | - |
 | 2. Core Booking & Calendar | 0/3 | Not started | - |
 | 3. BEO & Document Management | 0/2 | Not started | - |
 | 4. Billing, Invoicing & Finance | 0/3 | Not started | - |
