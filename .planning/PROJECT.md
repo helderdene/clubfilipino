@@ -46,7 +46,7 @@ Events Coordinators can manage the full event lifecycle — booking, BEO generat
 ### Out of Scope
 
 - Mobile native app — web-first, fully responsive for desktop + tablet
-- Real-time chat between users — notifications only
+- Universal staff-to-staff chat — coordinator-client chat is in scope
 - Video content hosting — external media only
 - Multi-property support — single Club Filipino location
 - Multi-currency — Philippine Peso (₱) only
@@ -73,7 +73,7 @@ Events Coordinators can manage the full event lifecycle — booking, BEO generat
 
 ## Constraints
 
-- **Tech stack**: Laravel 12, Vue.js 3, Inertia.js v2, MySQL 8.0, Laravel Reverb (WebSocket), Redis (queues via Horizon)
+- **Tech stack**: Laravel 12, Vue.js 3, Inertia.js v2, MySQL 8.0, Pusher (WebSocket via Laravel Broadcasting), Redis (queues via Horizon)
 - **Auth**: Laravel Sanctum + Fortify (session auth, API tokens, 2FA)
 - **External APIs**: PayMongo (payments), Semaphore PH (SMS), AWS SES (email) — all stubbed initially
 - **File storage**: Laravel Storage + S3-compatible
@@ -89,7 +89,7 @@ Events Coordinators can manage the full event lifecycle — booking, BEO generat
 | Laravel 12 + Inertia v2 (upgraded from spec's Laravel 11) | Latest framework with streamlined structure and new Inertia v2 features (deferred props, prefetching, polling) | — Pending |
 | Vue.js 3 (not React) | Aligns with original spec; team familiarity | — Pending |
 | Stub external APIs initially | API keys not yet available; build integration layer with mock responses | — Pending |
-| Laravel Reverb from the start | Real-time dashboard and POS sync are core features, not afterthoughts | — Pending |
+| Pusher for real-time from the start | Managed WebSocket service — no self-hosted Reverb server to maintain; real-time dashboard and POS sync are core features | — Pending |
 | Faker-based seed data | No real data available yet; generate realistic Philippine-context test data | — Pending |
 | Follow design system exactly | HTML mockups and design system doc serve as the pixel-accurate reference | — Pending |
 

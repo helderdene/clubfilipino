@@ -9,7 +9,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Foundation & Platform
 
-- [ ] **PLAT-01**: System uses Laravel 12 + Vue 3 + Inertia v2 with MySQL 8.0, Laravel Reverb (WebSocket), Redis/Horizon queues
+- [ ] **PLAT-01**: System uses Laravel 12 + Vue 3 + Inertia v2 with MySQL 8.0, Pusher (WebSocket via Laravel Broadcasting), Redis/Horizon queues
 - [ ] **PLAT-02**: Design system implemented with heritage navy/gold palette, Playfair Display + Cormorant Garamond + DM Sans typography, 4px grid, bento layout
 - [ ] **PLAT-03**: Three platform layers: Public Website, Client Portal, Admin & Operations — each with distinct layout shells
 - [ ] **PLAT-04**: Admin sidebar navigation with 7 module groups matching the design system mockup
@@ -34,7 +34,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **DASH-04**: Revenue breakdown bar chart by event type (Wedding, Corporate, Debut, Social, Anniversary)
 - [ ] **DASH-05**: Pending action items panel: BEO approvals, deposit due dates, staff assignments, inquiry follow-ups
 - [ ] **DASH-06**: Asset quick-view widget: available, in-use, and under-maintenance counts
-- [ ] **DASH-07**: Dashboard data updates in real-time via Laravel Reverb WebSocket
+- [ ] **DASH-07**: Dashboard data updates in real-time via Pusher WebSocket
 
 ### Event Booking & Scheduling (Module 02)
 
